@@ -34,4 +34,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get comingSoon => 'قريباً';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get errorNoInternet =>
+      'لا يوجد اتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.';
+
+  @override
+  String get errorTimeout => 'انتهت مهلة الاتصال. حاول مرة أخرى.';
+
+  @override
+  String get errorServer => 'حدث خطأ في الخادم. حاول لاحقاً.';
+
+  @override
+  String get errorUnauthorized => 'انتهت الجلسة. سجّل الدخول من جديد.';
+
+  @override
+  String get errorUnknown => 'حدث خطأ غير متوقع.';
 }

@@ -8,5 +8,12 @@
   "settingsDarkMode": "الوضع الداكن",
   "settingsLanguage": "لغة التطبيق",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "comingSoon": "قريباً",
+  "retry": "إعادة المحاولة",
+  "errorNoInternet": "لا يوجد اتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.",
+  "errorTimeout": "انتهت مهلة الاتصال. حاول مرة أخرى.",
+  "errorServer": "حدث خطأ في الخادم. حاول لاحقاً.",
+  "errorUnauthorized": "انتهت الجلسة. سجّل الدخول من جديد.",
+  "errorUnknown": "حدث خطأ غير متوقع."
 }

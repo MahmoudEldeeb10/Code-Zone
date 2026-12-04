@@ -9,6 +9,7 @@ class LocalStorage {
 
   static const String _themeKey = 'theme_mode';
   static const String _languageKey = 'language_code';
+  static const String _tokenKey = 'auth_token';
 
   // ---------- Theme ----------
   String? get savedThemeMode => _prefs.getString(_themeKey);
@@ -22,5 +23,18 @@ class LocalStorage {
 
   Future<void> saveLanguageCode(String value) {
     return _prefs.setString(_languageKey, value);
+  }
+
+  // ---------- Login token ----------
+  // NOTE: SharedPreferences is NOT encrypted. Before releasing the app,
+  // we will move the token to secure storage.
+  String? get authToken => _prefs.getString(_tokenKey);
+
+  Future<void> saveAuthToken(String token) {
+    return _prefs.setString(_tokenKey, token);
+  }
+
+  Future<void> clearAuthToken() {
+    return _prefs.remove(_tokenKey);
   }
 }

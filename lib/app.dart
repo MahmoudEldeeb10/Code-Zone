@@ -3,13 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/localization/l10n_extension.dart';
 import 'core/localization/locale_cubit.dart';
+import 'core/network/api_client.dart';
+import 'core/router/app_router.dart';
 import 'core/storage/local_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'l10n/app_localizations.dart';
-import 'theme_preview_screen.dart';
 
-/// Root of the app: provides the cubits that every screen can use.
+/// Root of the app: provides the shared objects every screen can use.
 class CodeZoneApp extends StatelessWidget {
   const CodeZoneApp({super.key, required this.storage});
 
@@ -17,8 +18,11 @@ class CodeZoneApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<LocalStorage>.value(
-      value: storage,
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<LocalStorage>.value(value: storage),
+        RepositoryProvider<ApiClient>(create: (_) => ApiClient(storage)),
+      ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => ThemeCubit(storage)),
@@ -39,7 +43,7 @@ class _AppView extends StatelessWidget {
     final ThemeMode themeMode = context.watch<ThemeCubit>().state;
     final Locale locale = context.watch<LocaleCubit>().state;
 
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => context.l10n.appName,
       theme: AppTheme.light(locale.languageCode),
@@ -48,7 +52,7 @@ class _AppView extends StatelessWidget {
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      home: const ThemePreviewScreen(),
+      routerConfig: appRouter,
     );
   }
 }

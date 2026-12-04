@@ -34,4 +34,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get errorNoInternet =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String get errorTimeout => 'The connection timed out. Please try again.';
+
+  @override
+  String get errorServer => 'A server error occurred. Please try later.';
+
+  @override
+  String get errorUnauthorized =>
+      'Your session has expired. Please log in again.';
+
+  @override
+  String get errorUnknown => 'An unexpected error occurred.';
 }

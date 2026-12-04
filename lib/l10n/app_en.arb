@@ -8,5 +8,12 @@
   "settingsDarkMode": "Dark mode",
   "settingsLanguage": "App language",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "comingSoon": "Coming soon",
+  "retry": "Try again",
+  "errorNoInternet": "No internet connection. Check your network and try again.",
+  "errorTimeout": "The connection timed out. Please try again.",
+  "errorServer": "A server error occurred. Please try later.",
+  "errorUnauthorized": "Your session has expired. Please log in again.",
+  "errorUnknown": "An unexpected error occurred."
 }
