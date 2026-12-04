@@ -57,4 +57,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'An unexpected error occurred.';
+
+  @override
+  String get validationRequired => 'This field is required';
+
+  @override
+  String get validationNameShort => 'Enter your full name';
+
+  @override
+  String get validationEmail => 'Enter a valid email address';
+
+  @override
+  String get validationPhone => 'Enter a valid 11-digit Egyptian phone number';
+
+  @override
+  String get validationPasswordShort =>
+      'Password must be at least 8 characters';
 }

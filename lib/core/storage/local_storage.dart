@@ -10,6 +10,7 @@ class LocalStorage {
   static const String _themeKey = 'theme_mode';
   static const String _languageKey = 'language_code';
   static const String _tokenKey = 'auth_token';
+  static const String _userKey = 'saved_user';
 
   // ---------- Theme ----------
   String? get savedThemeMode => _prefs.getString(_themeKey);
@@ -36,5 +37,13 @@ class LocalStorage {
 
   Future<void> clearAuthToken() {
     return _prefs.remove(_tokenKey);
+  }
+
+  // ---------- Last known user (JSON text) ----------
+  // The mock repository uses this as its fake database.
+  String? get savedUserJson => _prefs.getString(_userKey);
+
+  Future<void> saveUserJson(String json) {
+    return _prefs.setString(_userKey, json);
   }
 }

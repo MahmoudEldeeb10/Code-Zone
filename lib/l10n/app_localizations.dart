@@ -193,6 +193,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حدث خطأ غير متوقع.'**
   String get errorUnknown;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get validationRequired;
+
+  /// No description provided for @validationNameShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسمك الكامل'**
+  String get validationNameShort;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريداً إلكترونياً صحيحاً'**
+  String get validationEmail;
+
+  /// No description provided for @validationPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقم هاتف مصري صحيح من 11 رقماً'**
+  String get validationPhone;
+
+  /// No description provided for @validationPasswordShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور يجب ألا تقل عن 8 أحرف'**
+  String get validationPasswordShort;
 }
 
 class _AppLocalizationsDelegate

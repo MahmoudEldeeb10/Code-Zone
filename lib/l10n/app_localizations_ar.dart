@@ -56,4 +56,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorUnknown => 'حدث خطأ غير متوقع.';
+
+  @override
+  String get validationRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get validationNameShort => 'اكتب اسمك الكامل';
+
+  @override
+  String get validationEmail => 'اكتب بريداً إلكترونياً صحيحاً';
+
+  @override
+  String get validationPhone => 'اكتب رقم هاتف مصري صحيح من 11 رقماً';
+
+  @override
+  String get validationPasswordShort => 'كلمة المرور يجب ألا تقل عن 8 أحرف';
 }

@@ -15,5 +15,10 @@
   "errorTimeout": "انتهت مهلة الاتصال. حاول مرة أخرى.",
   "errorServer": "حدث خطأ في الخادم. حاول لاحقاً.",
   "errorUnauthorized": "انتهت الجلسة. سجّل الدخول من جديد.",
-  "errorUnknown": "حدث خطأ غير متوقع."
+  "errorUnknown": "حدث خطأ غير متوقع.",
+  "validationRequired": "هذا الحقل مطلوب",
+  "validationNameShort": "اكتب اسمك الكامل",
+  "validationEmail": "اكتب بريداً إلكترونياً صحيحاً",
+  "validationPhone": "اكتب رقم هاتف مصري صحيح من 11 رقماً",
+  "validationPasswordShort": "كلمة المرور يجب ألا تقل عن 8 أحرف"
 }

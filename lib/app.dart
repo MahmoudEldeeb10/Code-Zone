@@ -8,6 +8,9 @@ import 'core/router/app_router.dart';
 import 'core/storage/local_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
+import 'features/auth/data/repositories/auth_repository.dart';
+import 'features/auth/data/repositories/mock_auth_repository.dart';
+import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'l10n/app_localizations.dart';
 
 /// Root of the app: provides the shared objects every screen can use.
@@ -22,11 +25,25 @@ class CodeZoneApp extends StatelessWidget {
       providers: [
         RepositoryProvider<LocalStorage>.value(value: storage),
         RepositoryProvider<ApiClient>(create: (_) => ApiClient(storage)),
+
+        // THE SWAP POINT: when the backend is ready, replace the mock with
+        // the real repository here (one line) and no screen changes.
+        RepositoryProvider<AuthRepository>(
+          create: (_) => MockAuthRepository(storage),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => ThemeCubit(storage)),
           BlocProvider(create: (_) => LocaleCubit(storage)),
+          BlocProvider(
+            // lazy: false = create it now, so the session check starts at
+            // app launch (not when a screen asks for it).
+            lazy: false,
+            create: (context) {
+              return AuthCubit(context.read<AuthRepository>())..checkSession();
+            },
+          ),
         ],
         child: const _AppView(),
       ),

@@ -15,5 +15,10 @@
   "errorTimeout": "The connection timed out. Please try again.",
   "errorServer": "A server error occurred. Please try later.",
   "errorUnauthorized": "Your session has expired. Please log in again.",
-  "errorUnknown": "An unexpected error occurred."
+  "errorUnknown": "An unexpected error occurred.",
+  "validationRequired": "This field is required",
+  "validationNameShort": "Enter your full name",
+  "validationEmail": "Enter a valid email address",
+  "validationPhone": "Enter a valid 11-digit Egyptian phone number",
+  "validationPasswordShort": "Password must be at least 8 characters"
 }
