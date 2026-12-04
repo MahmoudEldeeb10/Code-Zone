@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "appName": "Code Zone",
+  "navCourses": "Courses",
+  "navMyCourses": "My courses",
+  "navAccount": "Account",
+  "homeGreeting": "What will you learn today?",
+  "settingsDarkMode": "Dark mode",
+  "settingsLanguage": "App language",
+  "languageArabic": "العربية",
+  "languageEnglish": "English"
+}
