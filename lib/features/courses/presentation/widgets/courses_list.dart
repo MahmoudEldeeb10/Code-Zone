@@ -127,7 +127,7 @@ SliverGridDelegate _gridDelegate(int columns) {
     crossAxisCount: columns,
     crossAxisSpacing: AppSpacing.lg,
     mainAxisSpacing: AppSpacing.lg,
-    mainAxisExtent: 290, // Fixed card height inside the grid.
+    mainAxisExtent: 240, // Fixed card height inside the grid.
   );
 }
 

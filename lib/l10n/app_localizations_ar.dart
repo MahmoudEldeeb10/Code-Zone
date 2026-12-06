@@ -178,19 +178,25 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get searchHint => 'ابحث عن كورس أو مادة';
+  String get searchHint => 'ابحث عن كورس أو وحدة';
 
   @override
   String get categoryAll => 'الكل';
 
   @override
-  String get categoryMath => 'رياضيات';
+  String get categoryBac2 => '2 بكالوريا';
 
   @override
-  String get categoryScience => 'علوم';
+  String get categoryBac1 => '1 بكالوريا';
 
   @override
-  String get categoryLanguages => 'لغات';
+  String get categoryPrep3 => '3 إعدادي';
+
+  @override
+  String get categoryPrep2 => '2 إعدادي';
+
+  @override
+  String get categoryPrep1 => '1 إعدادي';
 
   @override
   String get featuredCourses => 'كورسات مختارة لك';

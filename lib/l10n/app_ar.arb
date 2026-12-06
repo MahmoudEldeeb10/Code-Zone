@@ -61,11 +61,13 @@
       }
     }
   },
-  "searchHint": "ابحث عن كورس أو مادة",
+  "searchHint": "ابحث عن كورس أو وحدة",
   "categoryAll": "الكل",
-  "categoryMath": "رياضيات",
-  "categoryScience": "علوم",
-  "categoryLanguages": "لغات",
+  "categoryBac2": "2 بكالوريا",
+  "categoryBac1": "1 بكالوريا",
+  "categoryPrep3": "3 إعدادي",
+  "categoryPrep2": "2 إعدادي",
+  "categoryPrep1": "1 إعدادي",
   "featuredCourses": "كورسات مختارة لك",
   "priceEgp": "{price} ج.م",
   "@priceEgp": {

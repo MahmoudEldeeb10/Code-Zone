@@ -179,19 +179,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get searchHint => 'Search for a course or subject';
+  String get searchHint => 'Search for a course or unit';
 
   @override
   String get categoryAll => 'All';
 
   @override
-  String get categoryMath => 'Math';
+  String get categoryBac2 => '2nd Baccalaureate';
 
   @override
-  String get categoryScience => 'Science';
+  String get categoryBac1 => '1st Baccalaureate';
 
   @override
-  String get categoryLanguages => 'Languages';
+  String get categoryPrep3 => '3rd Prep';
+
+  @override
+  String get categoryPrep2 => '2nd Prep';
+
+  @override
+  String get categoryPrep1 => '1st Prep';
 
   @override
   String get featuredCourses => 'Courses picked for you';

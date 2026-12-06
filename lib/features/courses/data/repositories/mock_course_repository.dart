@@ -4,6 +4,8 @@ import '../models/course_model.dart';
 import 'course_repository.dart';
 
 /// Fake courses used while there is no backend.
+/// NOTE: the texts below are sample content. The real curriculum comes
+/// from the backend later.
 class MockCourseRepository implements CourseRepository {
   MockCourseRepository({this.delay = const Duration(milliseconds: 800)});
 
@@ -21,75 +23,108 @@ class MockCourseRepository implements CourseRepository {
   }
 
   static const List<CourseModel> _courses = [
+    // ---------- 2nd Baccalaureate ----------
     CourseModel(
-      id: 'math-basics',
-      title: 'أساسيات الرياضيات',
+      id: 'bac2-unit1',
+      title: 'كورس الوحدة الأولى',
       description:
-          'ابدأ من الأساس وافهم الجبر والمعادلات خطوة بخطوة، مع أمثلة محلولة وتمارين عملية في كل درس.',
-      category: CourseCategory.math,
-      instructorName: 'د. محمد علي',
-      instructorTitle: 'مدرّس رياضيات',
+          'ابدأ أولى وحدات البرمجة للصف الثاني البكالوريا من الأساس، بشرح مبسّط وأمثلة عملية وتدريبات بعد كل درس.',
+      category: CourseCategory.bac2,
+      instructorName: 'م. محمد علي',
+      instructorTitle: 'مدرّس برمجة',
       price: 250,
       lessonsCount: 4,
       durationMinutes: 80,
-      previewText: 'x² + 2x + 1',
-      previewSubtext: '(x + 1)²',
+      previewText: 'print("Hello")',
+      previewSubtext: 'أول سطر كود لك',
     ),
     CourseModel(
-      id: 'physics-basics',
-      title: 'مبادئ الفيزياء',
+      id: 'bac2-unit2',
+      title: 'كورس الوحدة الثانية',
       description:
-          'تعرّف على قوانين الحركة والقوة بأسلوب مبسّط وتجارب من الحياة اليومية.',
-      category: CourseCategory.science,
-      instructorName: 'د. سارة حسن',
-      instructorTitle: 'مدرّسة فيزياء',
+          'كمّل رحلتك مع الوحدة التالية، وتعلّم كيف تجعل برنامجك يتخذ القرارات ويتعامل مع الشروط بثقة.',
+      category: CourseCategory.bac2,
+      instructorName: 'م. محمد علي',
+      instructorTitle: 'مدرّس برمجة',
       price: 200,
       lessonsCount: 3,
       durationMinutes: 65,
-      previewText: 'F = m × a',
-      previewSubtext: 'الخطوة الأولى لفهم الحركة',
+      previewText: 'if x > 0:',
+      previewSubtext: 'القرارات والشروط',
     ),
+
+    // ---------- 1st Baccalaureate ----------
     CourseModel(
-      id: 'chemistry-intro',
-      title: 'مقدمة في الكيمياء',
+      id: 'bac1-unit1',
+      title: 'كورس الوحدة الأولى',
       description:
-          'رحلة في عالم الذرات والعناصر والتفاعلات الكيميائية مع شرح مرئي لكل مفهوم.',
-      category: CourseCategory.science,
-      instructorName: 'د. أحمد سمير',
-      instructorTitle: 'مدرّس كيمياء',
+          'أساسيات وحدتك الأولى للصف الأول البكالوريا، من الفكرة إلى الكود، مع مشاريع صغيرة تثبّت المعلومة.',
+      category: CourseCategory.bac1,
+      instructorName: 'م. سارة حسن',
+      instructorTitle: 'مدرّسة برمجة',
       price: 220,
       lessonsCount: 5,
       durationMinutes: 95,
-      previewText: 'H₂O',
-      previewSubtext: 'عالم الذرات والجزيئات',
+      previewText: 'for i in range(5):',
+      previewSubtext: 'التكرار بالحلقات',
     ),
     CourseModel(
-      id: 'english-grammar',
-      title: 'قواعد اللغة الإنجليزية',
+      id: 'bac1-unit2',
+      title: 'كورس الوحدة الثانية',
       description:
-          'ابنِ جملك بثقة وتعلّم أهم القواعد الإنجليزية مع أمثلة من المحادثات اليومية.',
-      category: CourseCategory.languages,
-      instructorName: 'أ. منى خالد',
-      instructorTitle: 'مدرّسة لغة إنجليزية',
+          'تعمّق في الدوال وإعادة استخدام الكود لتكتب برامج أنظف وأسهل في التطوير.',
+      category: CourseCategory.bac1,
+      instructorName: 'م. سارة حسن',
+      instructorTitle: 'مدرّسة برمجة',
       price: 180,
       lessonsCount: 6,
       durationMinutes: 110,
-      previewText: 'Aa',
-      previewSubtext: 'ابنِ جملك بثقة',
+      previewText: 'def greet():',
+      previewSubtext: 'الدوال وإعادة استخدام الكود',
     ),
+
+    // ---------- Preparatory ----------
     CourseModel(
-      id: 'arabic-grammar',
-      title: 'النحو العربي المبسّط',
+      id: 'prep3-unit1',
+      title: 'كورس الوحدة الأولى',
       description:
-          'اكتسب أساسيات النحو من الفعل والفاعل إلى الجملة الاسمية بأسلوب سهل وتطبيقات كثيرة.',
-      category: CourseCategory.languages,
-      instructorName: 'أ. يوسف إبراهيم',
-      instructorTitle: 'مدرّس لغة عربية',
+          'تعرّف على عالم البرمجة وابنِ فهمك للمتغيرات والعمليات بأسلوب سهل ومشوّق.',
+      category: CourseCategory.prep3,
+      instructorName: 'م. أحمد سمير',
+      instructorTitle: 'مدرّس برمجة',
       price: 150,
       lessonsCount: 5,
-      durationMinutes: 100,
-      previewText: 'كَتَبَ',
-      previewSubtext: 'الفعل والفاعل',
+      durationMinutes: 90,
+      previewText: 'x = 5',
+      previewSubtext: 'المتغيرات والعمليات',
+    ),
+    CourseModel(
+      id: 'prep2-unit1',
+      title: 'كورس الوحدة الأولى',
+      description:
+          'تعلّم تفكير الخوارزميات وحوّل الأفكار اليومية إلى خطوات يفهمها الكمبيوتر.',
+      category: CourseCategory.prep2,
+      instructorName: 'م. منى خالد',
+      instructorTitle: 'مدرّسة برمجة',
+      price: 130,
+      lessonsCount: 4,
+      durationMinutes: 70,
+      previewText: 'Algorithm',
+      previewSubtext: 'من الفكرة إلى الخطوات',
+    ),
+    CourseModel(
+      id: 'prep1-unit1',
+      title: 'كورس الوحدة الأولى',
+      description:
+          'أولى خطواتك في عالم البرمجة بأنشطة بسيطة وأمثلة ممتعة تناسب المبتدئين.',
+      category: CourseCategory.prep1,
+      instructorName: 'م. يوسف إبراهيم',
+      instructorTitle: 'مدرّس برمجة',
+      price: 120,
+      lessonsCount: 4,
+      durationMinutes: 60,
+      previewText: '</>',
+      previewSubtext: 'أولى خطواتك في البرمجة',
     ),
   ];
 }

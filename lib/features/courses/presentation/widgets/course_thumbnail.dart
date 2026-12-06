@@ -49,12 +49,12 @@ class _TextPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    // Science courses use the orange tone, the others use green.
-    final bool isScience = course.category == CourseCategory.science;
-    final Color background = isScience
+    // 1st Baccalaureate courses use the orange tone, the others use green.
+    final bool useAccent = course.category == CourseCategory.bac1;
+    final Color background = useAccent
         ? colors.tertiaryContainer
         : colors.primaryContainer;
-    final Color foreground = isScience ? colors.tertiary : colors.primary;
+    final Color foreground = useAccent ? colors.tertiary : colors.primary;
 
     final String? subtext = course.previewSubtext;
 
@@ -86,8 +86,8 @@ class _TextPreview extends StatelessWidget {
   }
 }
 
-/// Formulas such as (x + 1)² must be written left-to-right even in an Arabic
-/// screen, or the brackets flip. Arabic text keeps the normal direction.
+/// Code such as print("Hello") must be written left-to-right even in an
+/// Arabic screen, or the brackets flip. Arabic text keeps the normal direction.
 TextDirection? _directionFor(String text) {
   final bool hasArabic = RegExp(r'[\u0600-\u06FF]').hasMatch(text);
   return hasArabic ? null : TextDirection.ltr;

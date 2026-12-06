@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchHint.
   ///
   /// In ar, this message translates to:
-  /// **'ابحث عن كورس أو مادة'**
+  /// **'ابحث عن كورس أو وحدة'**
   String get searchHint;
 
   /// No description provided for @categoryAll.
@@ -434,23 +434,35 @@ abstract class AppLocalizations {
   /// **'الكل'**
   String get categoryAll;
 
-  /// No description provided for @categoryMath.
+  /// No description provided for @categoryBac2.
   ///
   /// In ar, this message translates to:
-  /// **'رياضيات'**
-  String get categoryMath;
+  /// **'2 بكالوريا'**
+  String get categoryBac2;
 
-  /// No description provided for @categoryScience.
+  /// No description provided for @categoryBac1.
   ///
   /// In ar, this message translates to:
-  /// **'علوم'**
-  String get categoryScience;
+  /// **'1 بكالوريا'**
+  String get categoryBac1;
 
-  /// No description provided for @categoryLanguages.
+  /// No description provided for @categoryPrep3.
   ///
   /// In ar, this message translates to:
-  /// **'لغات'**
-  String get categoryLanguages;
+  /// **'3 إعدادي'**
+  String get categoryPrep3;
+
+  /// No description provided for @categoryPrep2.
+  ///
+  /// In ar, this message translates to:
+  /// **'2 إعدادي'**
+  String get categoryPrep2;
+
+  /// No description provided for @categoryPrep1.
+  ///
+  /// In ar, this message translates to:
+  /// **'1 إعدادي'**
+  String get categoryPrep1;
 
   /// No description provided for @featuredCourses.
   ///

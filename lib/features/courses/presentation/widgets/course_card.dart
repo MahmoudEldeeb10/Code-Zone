@@ -4,9 +4,10 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/theme/theme_extensions.dart';
 import '../../data/models/course_model.dart';
+import '../category_names.dart';
 import 'course_thumbnail.dart';
 
-/// One course in the list: picture, title, instructor, lessons and price.
+/// One course in the list: picture, grade, title, instructor, lessons, price.
 class CourseCard extends StatelessWidget {
   const CourseCard({super.key, required this.course, required this.onTap});
 
@@ -26,7 +27,19 @@ class CourseCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CourseThumbnail(course: course),
+              // The grade badge sits on top of the picture.
+              Stack(
+                children: [
+                  CourseThumbnail(course: course),
+                  PositionedDirectional(
+                    top: AppSpacing.sm,
+                    start: AppSpacing.sm,
+                    child: _GradeBadge(
+                      label: l10n.categoryName(course.category),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: AppSpacing.md),
               Text(
                 course.title,
@@ -57,6 +70,34 @@ class CourseCard extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small white pill with the grade name, e.g. "2 Baccalaureate".
+class _GradeBadge extends StatelessWidget {
+  const _GradeBadge({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Text(
+        label,
+        style: context.text.labelMedium?.copyWith(
+          color: context.colors.primary,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
