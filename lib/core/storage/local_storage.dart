@@ -11,6 +11,7 @@ class LocalStorage {
   static const String _languageKey = 'language_code';
   static const String _tokenKey = 'auth_token';
   static const String _userKey = 'saved_user';
+  static const String _enrollmentsKey = 'mock_enrollments';
 
   // ---------- Theme ----------
   String? get savedThemeMode => _prefs.getString(_themeKey);
@@ -45,5 +46,14 @@ class LocalStorage {
 
   Future<void> saveUserJson(String json) {
     return _prefs.setString(_userKey, json);
+  }
+
+  // ---------- Course subscriptions (JSON text) ----------
+  // Only the mock repositories use this, as a fake database.
+  // The real backend will keep the subscriptions on the server.
+  String? get savedEnrollmentsJson => _prefs.getString(_enrollmentsKey);
+
+  Future<void> saveEnrollmentsJson(String json) {
+    return _prefs.setString(_enrollmentsKey, json);
   }
 }

@@ -512,6 +512,78 @@ abstract class AppLocalizations {
   /// **'تعذّر تحميل البيانات'**
   String get loadErrorTitle;
 
+  /// No description provided for @courseDetailsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الكورس'**
+  String get courseDetailsTitle;
+
+  /// No description provided for @courseWithInstructor.
+  ///
+  /// In ar, this message translates to:
+  /// **'مع {name}'**
+  String courseWithInstructor(String name);
+
+  /// No description provided for @courseContent.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتوى الكورس'**
+  String get courseContent;
+
+  /// No description provided for @aboutInstructor.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن المدرّس'**
+  String get aboutInstructor;
+
+  /// No description provided for @subscribeButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشترك الآن • {price} ج.م'**
+  String subscribeButton(num price);
+
+  /// No description provided for @continueLearning.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة التعلّم'**
+  String get continueLearning;
+
+  /// No description provided for @subscribedBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشترك'**
+  String get subscribedBadge;
+
+  /// No description provided for @subscribeSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاشتراك بنجاح'**
+  String get subscribeSuccess;
+
+  /// No description provided for @lessonLockedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشترك في الكورس لفتح هذا الدرس'**
+  String get lessonLockedMessage;
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes, plural, =1{دقيقة} =2{دقيقتان} few{{minutes} دقائق} many{{minutes} دقيقة} other{{minutes} دقيقة}}'**
+  String durationMinutes(int minutes);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'{hours, plural, =1{ساعة} =2{ساعتان} few{{hours} ساعات} many{{hours} ساعة} other{{hours} ساعة}}'**
+  String durationHours(int hours);
+
+  /// No description provided for @durationHoursAndMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{hours} و{minutes}'**
+  String durationHoursAndMinutes(String hours, String minutes);
+
   /// No description provided for @governorateCairo.
   ///
   /// In ar, this message translates to:

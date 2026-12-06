@@ -1,11 +1,14 @@
 import 'package:code_zone/core/network/app_exception.dart';
+import 'package:code_zone/core/storage/local_storage.dart';
 import 'package:code_zone/features/courses/data/models/course_category.dart';
+import 'package:code_zone/features/courses/data/models/course_details_model.dart';
 import 'package:code_zone/features/courses/data/models/course_model.dart';
 import 'package:code_zone/features/courses/data/repositories/course_repository.dart';
 import 'package:code_zone/features/courses/data/repositories/mock_course_repository.dart';
 import 'package:code_zone/features/courses/presentation/cubit/courses_cubit.dart';
 import 'package:code_zone/features/courses/presentation/cubit/courses_state.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// A repository that returns exactly the list we give it.
 class _FakeCourseRepository implements CourseRepository {
@@ -15,14 +18,29 @@ class _FakeCourseRepository implements CourseRepository {
 
   @override
   Future<List<CourseModel>> getCourses() async => courses;
+
+  @override
+  Future<CourseDetailsModel> getCourseDetails(String courseId) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> subscribe(String courseId) {
+    throw UnimplementedError();
+  }
 }
 
 void main() {
+  late MockCourseRepository repository;
   late CoursesCubit cubit;
 
-  setUp(() {
+  setUp(() async {
     MockCourseRepository.simulateError = false;
-    cubit = CoursesCubit(MockCourseRepository(delay: Duration.zero));
+    SharedPreferences.setMockInitialValues({});
+    final storage = LocalStorage(await SharedPreferences.getInstance());
+
+    repository = MockCourseRepository(storage, delay: Duration.zero);
+    cubit = CoursesCubit(repository);
   });
 
   tearDown(() => cubit.close());
@@ -41,9 +59,7 @@ void main() {
   test(
     'shows 2nd Baccalaureate first, then 1st, then the prep years',
     () async {
-      final original = await MockCourseRepository(
-        delay: Duration.zero,
-      ).getCourses();
+      final original = await repository.getCourses();
 
       // The backend sends the courses in the wrong order.
       final other = CoursesCubit(

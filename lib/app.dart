@@ -35,7 +35,7 @@ class CodeZoneApp extends StatelessWidget {
           create: (_) => MockAuthRepository(storage),
         ),
         RepositoryProvider<CourseRepository>(
-          create: (_) => MockCourseRepository(),
+          create: (_) => MockCourseRepository(storage),
         ),
       ],
       child: MultiBlocProvider(

@@ -6,6 +6,7 @@ import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/courses/presentation/screens/course_details_screen.dart';
 import '../../features/courses/presentation/screens/courses_screen.dart';
 import '../../features/my_courses/presentation/screens/my_courses_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
@@ -24,7 +25,16 @@ GoRouter createAppRouter(AuthCubit authCubit) {
       return _redirect(authCubit.state.status, state.matchedLocation);
     },
 
+    // An address we do not know (for example a mistyped one) goes through
+    // the splash, and the redirect above sends the user to the right page.
+    onException: (context, state, router) => router.go(AppRoutes.splash),
+
     routes: [
+      // The empty address "/" goes to the splash.
+      GoRoute(
+        path: AppRoutes.root,
+        redirect: (context, state) => AppRoutes.splash,
+      ),
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) => const SplashScreen(),
@@ -53,6 +63,18 @@ GoRouter createAppRouter(AuthCubit authCubit) {
               GoRoute(
                 path: AppRoutes.courses,
                 builder: (context, state) => const CoursesScreen(),
+                routes: [
+                  // /courses/:courseId  (the bottom bar stays visible)
+                  GoRoute(
+                    path: ':${AppRoutes.courseIdParam}',
+                    builder: (context, state) {
+                      return CourseDetailsScreen(
+                        courseId:
+                            state.pathParameters[AppRoutes.courseIdParam]!,
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),

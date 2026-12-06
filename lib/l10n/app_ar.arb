@@ -92,6 +92,59 @@
   "emptyCoursesTitle": "لا توجد كورسات حالياً",
   "emptyCoursesMessage": "سنضيف كورسات جديدة قريباً.",
   "loadErrorTitle": "تعذّر تحميل البيانات",
+  "courseDetailsTitle": "تفاصيل الكورس",
+  "courseWithInstructor": "مع {name}",
+  "@courseWithInstructor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "courseContent": "محتوى الكورس",
+  "aboutInstructor": "عن المدرّس",
+  "subscribeButton": "اشترك الآن • {price} ج.م",
+  "@subscribeButton": {
+    "placeholders": {
+      "price": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "continueLearning": "متابعة التعلّم",
+  "subscribedBadge": "مشترك",
+  "subscribeSuccess": "تم الاشتراك بنجاح",
+  "lessonLockedMessage": "اشترك في الكورس لفتح هذا الدرس",
+  "durationMinutes": "{minutes, plural, =1{دقيقة} =2{دقيقتان} few{{minutes} دقائق} many{{minutes} دقيقة} other{{minutes} دقيقة}}",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "durationHours": "{hours, plural, =1{ساعة} =2{ساعتان} few{{hours} ساعات} many{{hours} ساعة} other{{hours} ساعة}}",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "durationHoursAndMinutes": "{hours} و{minutes}",
+  "@durationHoursAndMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
   "governorateCairo": "القاهرة",
   "governorateGiza": "الجيزة",
   "governorateAlexandria": "الإسكندرية",

@@ -243,6 +243,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loadErrorTitle => 'Couldn\'t load the data';
 
   @override
+  String get courseDetailsTitle => 'Course details';
+
+  @override
+  String courseWithInstructor(String name) {
+    return 'With $name';
+  }
+
+  @override
+  String get courseContent => 'Course content';
+
+  @override
+  String get aboutInstructor => 'About the instructor';
+
+  @override
+  String subscribeButton(num price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return 'Subscribe now • $priceString EGP';
+  }
+
+  @override
+  String get continueLearning => 'Continue learning';
+
+  @override
+  String get subscribedBadge => 'Subscribed';
+
+  @override
+  String get subscribeSuccess => 'Subscribed successfully';
+
+  @override
+  String get lessonLockedMessage =>
+      'Subscribe to the course to unlock this lesson';
+
+  @override
+  String durationMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutesString minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int hours) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hoursString hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHoursAndMinutes(String hours, String minutes) {
+    return '$hours $minutes';
+  }
+
+  @override
   String get governorateCairo => 'Cairo';
 
   @override

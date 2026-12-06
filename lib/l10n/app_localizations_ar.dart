@@ -245,6 +245,82 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loadErrorTitle => 'تعذّر تحميل البيانات';
 
   @override
+  String get courseDetailsTitle => 'تفاصيل الكورس';
+
+  @override
+  String courseWithInstructor(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String get courseContent => 'محتوى الكورس';
+
+  @override
+  String get aboutInstructor => 'عن المدرّس';
+
+  @override
+  String subscribeButton(num price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return 'اشترك الآن • $priceString ج.م';
+  }
+
+  @override
+  String get continueLearning => 'متابعة التعلّم';
+
+  @override
+  String get subscribedBadge => 'مشترك';
+
+  @override
+  String get subscribeSuccess => 'تم الاشتراك بنجاح';
+
+  @override
+  String get lessonLockedMessage => 'اشترك في الكورس لفتح هذا الدرس';
+
+  @override
+  String durationMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutesString دقيقة',
+      many: '$minutesString دقيقة',
+      few: '$minutesString دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int hours) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hoursString ساعة',
+      many: '$hoursString ساعة',
+      few: '$hoursString ساعات',
+      two: 'ساعتان',
+      one: 'ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHoursAndMinutes(String hours, String minutes) {
+    return '$hours و$minutes';
+  }
+
+  @override
   String get governorateCairo => 'القاهرة';
 
   @override

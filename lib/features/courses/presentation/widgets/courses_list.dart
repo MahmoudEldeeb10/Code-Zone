@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/localization/error_messages.dart';
 import '../../../../core/localization/l10n_extension.dart';
-import '../../../../core/utils/app_snackbar.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/message_view.dart';
 import '../../../../core/widgets/skeleton.dart';
 import '../../data/models/course_model.dart';
@@ -81,17 +82,13 @@ class CoursesList extends StatelessWidget {
     List<CourseModel> courses,
     int columns,
   ) {
-    // TODO(4B): open the course details screen instead of this message.
-    void openCourse(CourseModel course) {
-      showAppSnackBar(context, context.l10n.comingSoon);
-    }
-
     Widget buildCard(BuildContext context, int index) {
       final CourseModel course = courses[index];
       return CourseCard(
         key: ValueKey(course.id),
         course: course,
-        onTap: () => openCourse(course),
+        // push keeps the courses list behind, so the back button works.
+        onTap: () => context.push(AppRoutes.courseDetails(course.id)),
       );
     }
 
