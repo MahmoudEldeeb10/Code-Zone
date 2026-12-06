@@ -25,9 +25,20 @@ void main() {
       expect(Validators.phone('01012345678', l10n), isNull);
     });
 
+    test('accepts a number typed with Arabic digits', () {
+      expect(Validators.phone('٠١٠١٢٣٤٥٦٧٨', l10n), isNull);
+    });
+
     test('rejects short or wrong-prefix numbers', () {
       expect(Validators.phone('12345', l10n), isNotNull);
       expect(Validators.phone('02012345678', l10n), isNotNull);
+    });
+  });
+
+  group('Validators.normalizeDigits', () {
+    test('converts Arabic digits and keeps everything else', () {
+      expect(Validators.normalizeDigits('٠١٢٣٤٥٦٧٨٩'), '0123456789');
+      expect(Validators.normalizeDigits('01 abc'), '01 abc');
     });
   });
 

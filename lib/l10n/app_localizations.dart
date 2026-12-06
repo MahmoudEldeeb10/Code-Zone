@@ -307,6 +307,276 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أنشئ حساباً'**
   String get goToRegister;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ رحلتك معنا'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب واحد يفتح لك أبواب المعرفة.'**
+  String get registerSubtitle;
+
+  /// No description provided for @fieldFullName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم بالكامل'**
+  String get fieldFullName;
+
+  /// No description provided for @hintFullName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسمك بالكامل'**
+  String get hintFullName;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get fieldPhone;
+
+  /// No description provided for @hintPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'01xxxxxxxxx'**
+  String get hintPhone;
+
+  /// No description provided for @fieldGovernorate.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحافظة'**
+  String get fieldGovernorate;
+
+  /// No description provided for @hintGovernorate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر محافظتك'**
+  String get hintGovernorate;
+
+  /// No description provided for @hintNewPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'8 أحرف على الأقل'**
+  String get hintNewPassword;
+
+  /// No description provided for @registerTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'بإنشاء حساب، أنت توافق على الشروط وسياسة الخصوصية.'**
+  String get registerTerms;
+
+  /// No description provided for @registerButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get registerButton;
+
+  /// No description provided for @registerHaveAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك حساب بالفعل؟'**
+  String get registerHaveAccount;
+
+  /// No description provided for @goToLogin.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get goToLogin;
+
+  /// No description provided for @forgotSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.'**
+  String get forgotSubtitle;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الرابط'**
+  String get sendResetLink;
+
+  /// No description provided for @resetSentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال الرابط'**
+  String get resetSentTitle;
+
+  /// No description provided for @resetSentMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو كان هذا البريد مسجّلاً لدينا، ستصلك رسالة فيها خطوات تغيير كلمة المرور.'**
+  String get resetSentMessage;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة لتسجيل الدخول'**
+  String get backToLogin;
+
+  /// No description provided for @governorateCairo.
+  ///
+  /// In ar, this message translates to:
+  /// **'القاهرة'**
+  String get governorateCairo;
+
+  /// No description provided for @governorateGiza.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجيزة'**
+  String get governorateGiza;
+
+  /// No description provided for @governorateAlexandria.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإسكندرية'**
+  String get governorateAlexandria;
+
+  /// No description provided for @governorateQalyubia.
+  ///
+  /// In ar, this message translates to:
+  /// **'القليوبية'**
+  String get governorateQalyubia;
+
+  /// No description provided for @governoratePortSaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'بورسعيد'**
+  String get governoratePortSaid;
+
+  /// No description provided for @governorateSuez.
+  ///
+  /// In ar, this message translates to:
+  /// **'السويس'**
+  String get governorateSuez;
+
+  /// No description provided for @governorateDakahlia.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدقهلية'**
+  String get governorateDakahlia;
+
+  /// No description provided for @governorateSharqia.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشرقية'**
+  String get governorateSharqia;
+
+  /// No description provided for @governorateGharbia.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغربية'**
+  String get governorateGharbia;
+
+  /// No description provided for @governorateMonufia.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنوفية'**
+  String get governorateMonufia;
+
+  /// No description provided for @governorateBeheira.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحيرة'**
+  String get governorateBeheira;
+
+  /// No description provided for @governorateKafrElSheikh.
+  ///
+  /// In ar, this message translates to:
+  /// **'كفر الشيخ'**
+  String get governorateKafrElSheikh;
+
+  /// No description provided for @governorateDamietta.
+  ///
+  /// In ar, this message translates to:
+  /// **'دمياط'**
+  String get governorateDamietta;
+
+  /// No description provided for @governorateIsmailia.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإسماعيلية'**
+  String get governorateIsmailia;
+
+  /// No description provided for @governorateFayoum.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفيوم'**
+  String get governorateFayoum;
+
+  /// No description provided for @governorateBeniSuef.
+  ///
+  /// In ar, this message translates to:
+  /// **'بني سويف'**
+  String get governorateBeniSuef;
+
+  /// No description provided for @governorateMinya.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنيا'**
+  String get governorateMinya;
+
+  /// No description provided for @governorateAssiut.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسيوط'**
+  String get governorateAssiut;
+
+  /// No description provided for @governorateSohag.
+  ///
+  /// In ar, this message translates to:
+  /// **'سوهاج'**
+  String get governorateSohag;
+
+  /// No description provided for @governorateQena.
+  ///
+  /// In ar, this message translates to:
+  /// **'قنا'**
+  String get governorateQena;
+
+  /// No description provided for @governorateLuxor.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقصر'**
+  String get governorateLuxor;
+
+  /// No description provided for @governorateAswan.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسوان'**
+  String get governorateAswan;
+
+  /// No description provided for @governorateRedSea.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحر الأحمر'**
+  String get governorateRedSea;
+
+  /// No description provided for @governorateNewValley.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوادي الجديد'**
+  String get governorateNewValley;
+
+  /// No description provided for @governorateMatrouh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطروح'**
+  String get governorateMatrouh;
+
+  /// No description provided for @governorateNorthSinai.
+  ///
+  /// In ar, this message translates to:
+  /// **'شمال سيناء'**
+  String get governorateNorthSinai;
+
+  /// No description provided for @governorateSouthSinai.
+  ///
+  /// In ar, this message translates to:
+  /// **'جنوب سيناء'**
+  String get governorateSouthSinai;
 }
 
 class _AppLocalizationsDelegate

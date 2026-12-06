@@ -2,14 +2,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/cubit/auth_state.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/courses/presentation/screens/courses_screen.dart';
 import '../../features/my_courses/presentation/screens/my_courses_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shell/presentation/main_shell.dart';
-import '../localization/l10n_extension.dart';
-import '../widgets/placeholder_screen.dart';
 import 'app_routes.dart';
 import 'auth_refresh_notifier.dart';
 
@@ -33,19 +33,13 @@ GoRouter createAppRouter(AuthCubit authCubit) {
         path: AppRoutes.login,
         builder: (context, state) => const LoginScreen(),
       ),
-
-      // TEMPORARY placeholders, replaced by real screens in Phase 3C.
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) {
-          return PlaceholderScreen(title: context.l10n.goToRegister);
-        },
+        builder: (context, state) => const RegisterScreen(),
       ),
       GoRoute(
         path: AppRoutes.forgotPassword,
-        builder: (context, state) {
-          return PlaceholderScreen(title: context.l10n.forgotPasswordLink);
-        },
+        builder: (context, state) => const ForgotPasswordScreen(),
       ),
 
       // The three main tabs. Each branch keeps its own state.

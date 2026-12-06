@@ -10,6 +10,17 @@ class Validators {
   // Egyptian mobile: 01 + (0, 1, 2 or 5) + 8 digits = 11 digits.
   static final RegExp _phoneRegex = RegExp(r'^01[0125][0-9]{8}$');
 
+  /// Converts Arabic digits (٠١٢٣٤٥٦٧٨٩) to normal digits (0123456789).
+  /// Many Arabic keyboards type Arabic digits.
+  static String normalizeDigits(String input) {
+    const String arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+    String result = input;
+    for (int i = 0; i < arabicDigits.length; i++) {
+      result = result.replaceAll(arabicDigits[i], i.toString());
+    }
+    return result;
+  }
+
   static String? required(String? value, AppLocalizations l10n) {
     if ((value ?? '').trim().isEmpty) return l10n.validationRequired;
     return null;
@@ -30,7 +41,7 @@ class Validators {
   }
 
   static String? phone(String? value, AppLocalizations l10n) {
-    final String text = (value ?? '').replaceAll(' ', '');
+    final String text = normalizeDigits(value ?? '').replaceAll(' ', '');
     if (text.isEmpty) return l10n.validationRequired;
     if (!_phoneRegex.hasMatch(text)) return l10n.validationPhone;
     return null;

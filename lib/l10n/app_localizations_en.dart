@@ -115,4 +115,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goToRegister => 'Create an account';
+
+  @override
+  String get registerTitle => 'Start your journey with us';
+
+  @override
+  String get registerSubtitle => 'One account opens the doors to knowledge.';
+
+  @override
+  String get fieldFullName => 'Full name';
+
+  @override
+  String get hintFullName => 'Enter your full name';
+
+  @override
+  String get fieldPhone => 'Phone number';
+
+  @override
+  String get hintPhone => '01xxxxxxxxx';
+
+  @override
+  String get fieldGovernorate => 'Governorate';
+
+  @override
+  String get hintGovernorate => 'Choose your governorate';
+
+  @override
+  String get hintNewPassword => 'At least 8 characters';
+
+  @override
+  String get registerTerms =>
+      'By creating an account, you agree to the Terms and Privacy Policy.';
+
+  @override
+  String get registerButton => 'Create account';
+
+  @override
+  String get registerHaveAccount => 'Already have an account?';
+
+  @override
+  String get goToLogin => 'Log in';
+
+  @override
+  String get forgotSubtitle =>
+      'Enter your email and we will send you a link to reset your password.';
+
+  @override
+  String get sendResetLink => 'Send link';
+
+  @override
+  String get resetSentTitle => 'Link sent';
+
+  @override
+  String get resetSentMessage =>
+      'If this email is registered with us, you will receive a message with the steps to reset your password.';
+
+  @override
+  String get backToLogin => 'Back to login';
+
+  @override
+  String get governorateCairo => 'Cairo';
+
+  @override
+  String get governorateGiza => 'Giza';
+
+  @override
+  String get governorateAlexandria => 'Alexandria';
+
+  @override
+  String get governorateQalyubia => 'Qalyubia';
+
+  @override
+  String get governoratePortSaid => 'Port Said';
+
+  @override
+  String get governorateSuez => 'Suez';
+
+  @override
+  String get governorateDakahlia => 'Dakahlia';
+
+  @override
+  String get governorateSharqia => 'Sharqia';
+
+  @override
+  String get governorateGharbia => 'Gharbia';
+
+  @override
+  String get governorateMonufia => 'Monufia';
+
+  @override
+  String get governorateBeheira => 'Beheira';
+
+  @override
+  String get governorateKafrElSheikh => 'Kafr El Sheikh';
+
+  @override
+  String get governorateDamietta => 'Damietta';
+
+  @override
+  String get governorateIsmailia => 'Ismailia';
+
+  @override
+  String get governorateFayoum => 'Fayoum';
+
+  @override
+  String get governorateBeniSuef => 'Beni Suef';
+
+  @override
+  String get governorateMinya => 'Minya';
+
+  @override
+  String get governorateAssiut => 'Assiut';
+
+  @override
+  String get governorateSohag => 'Sohag';
+
+  @override
+  String get governorateQena => 'Qena';
+
+  @override
+  String get governorateLuxor => 'Luxor';
+
+  @override
+  String get governorateAswan => 'Aswan';
+
+  @override
+  String get governorateRedSea => 'Red Sea';
+
+  @override
+  String get governorateNewValley => 'New Valley';
+
+  @override
+  String get governorateMatrouh => 'Matrouh';
+
+  @override
+  String get governorateNorthSinai => 'North Sinai';
+
+  @override
+  String get governorateSouthSinai => 'South Sinai';
 }

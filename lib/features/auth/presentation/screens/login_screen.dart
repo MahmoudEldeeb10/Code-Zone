@@ -8,7 +8,6 @@ import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/network/app_exception.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme_extensions.dart';
-import '../../../../core/utils/responsive.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -18,6 +17,7 @@ import '../cubit/login_cubit.dart';
 import '../cubit/login_state.dart';
 import '../cubit/submit_status.dart';
 import '../widgets/auth_brand.dart';
+import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_switch_prompt.dart';
 
 /// Gives the screen its own LoginCubit.
@@ -87,7 +87,6 @@ class _LoginViewState extends State<_LoginView> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final bool isWide = Responsive.of(context) != ScreenSize.mobile;
 
     return BlocConsumer<LoginCubit, LoginState>(
       listenWhen: (previous, current) => previous.status != current.status,
@@ -95,54 +94,13 @@ class _LoginViewState extends State<_LoginView> {
       builder: (context, state) {
         final bool isLoading = state.status == SubmitStatus.loading;
 
-        final Widget registerPrompt = AuthSwitchPrompt(
-          message: l10n.loginNewHere,
-          actionLabel: l10n.goToRegister,
-          onPressed: () => context.push(AppRoutes.register),
-        );
-
-        return Scaffold(
-          body: SafeArea(
-            child: Align(
-              // Phone: content starts at the top. Big screen: centered card.
-              alignment: isWide ? Alignment.center : Alignment.topCenter,
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.screenPadding,
-                  isWide ? AppSpacing.screenPadding : AppSpacing.xxxl * 1.5,
-                  AppSpacing.screenPadding,
-                  AppSpacing.screenPadding,
-                ),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 440),
-                  child: isWide
-                      ? Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(AppSpacing.xxxl),
-                            child: Column(
-                              children: [
-                                _buildForm(context, isLoading),
-                                const SizedBox(height: AppSpacing.xl),
-                                registerPrompt,
-                              ],
-                            ),
-                          ),
-                        )
-                      : _buildForm(context, isLoading),
-                ),
-              ),
-            ),
+        return AuthScaffold(
+          footer: AuthSwitchPrompt(
+            message: l10n.loginNewHere,
+            actionLabel: l10n.goToRegister,
+            onPressed: () => context.push(AppRoutes.register),
           ),
-          // On phones the "create account" link stays at the bottom,
-          // and the keyboard covers it while typing.
-          bottomNavigationBar: isWide
-              ? null
-              : SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: registerPrompt,
-                  ),
-                ),
+          child: _buildForm(context, isLoading),
         );
       },
     );
