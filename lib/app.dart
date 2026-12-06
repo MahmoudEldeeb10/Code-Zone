@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import 'core/localization/l10n_extension.dart';
 import 'core/localization/locale_cubit.dart';
@@ -41,7 +42,8 @@ class CodeZoneApp extends StatelessWidget {
             // app launch (not when a screen asks for it).
             lazy: false,
             create: (context) {
-              return AuthCubit(context.read<AuthRepository>())..checkSession();
+              return AuthCubit(context.read<AuthRepository>())
+                ..checkSession();
             },
           ),
         ],
@@ -52,8 +54,22 @@ class CodeZoneApp extends StatelessWidget {
 }
 
 /// Builds the MaterialApp using the current theme mode and language.
-class _AppView extends StatelessWidget {
+class _AppView extends StatefulWidget {
   const _AppView();
+
+  @override
+  State<_AppView> createState() => _AppViewState();
+}
+
+class _AppViewState extends State<_AppView> {
+  // The router must be created once, not on every rebuild.
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    _router = createAppRouter(context.read<AuthCubit>());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +85,7 @@ class _AppView extends StatelessWidget {
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      routerConfig: appRouter,
+      routerConfig: _router,
     );
   }
 }

@@ -164,6 +164,12 @@ abstract class AppLocalizations {
   /// **'إعادة المحاولة'**
   String get retry;
 
+  /// No description provided for @logout.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get logout;
+
   /// No description provided for @errorNoInternet.
   ///
   /// In ar, this message translates to:
@@ -194,6 +200,12 @@ abstract class AppLocalizations {
   /// **'حدث خطأ غير متوقع.'**
   String get errorUnknown;
 
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني أو كلمة المرور غير صحيحة.'**
+  String get errorInvalidCredentials;
+
   /// No description provided for @validationRequired.
   ///
   /// In ar, this message translates to:
@@ -223,6 +235,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كلمة المرور يجب ألا تقل عن 8 أحرف'**
   String get validationPasswordShort;
+
+  /// No description provided for @fieldEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get fieldEmail;
+
+  /// No description provided for @fieldPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get fieldPassword;
+
+  /// No description provided for @hintEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'example@email.com'**
+  String get hintEmail;
+
+  /// No description provided for @hintPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'••••••••'**
+  String get hintPassword;
+
+  /// No description provided for @loginTagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل خطوة، معرفة جديدة.'**
+  String get loginTagline;
+
+  /// No description provided for @loginWelcome.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بعودتك 👋'**
+  String get loginWelcome;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك وكمّل رحلتك في التعلّم.'**
+  String get loginSubtitle;
+
+  /// No description provided for @forgotPasswordLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور؟'**
+  String get forgotPasswordLink;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get loginButton;
+
+  /// No description provided for @loginFooterNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلّم بوقتك، وحقّق هدفك على مهلك.'**
+  String get loginFooterNote;
+
+  /// No description provided for @loginNewHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد على كود زون؟'**
+  String get loginNewHere;
+
+  /// No description provided for @goToRegister.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ حساباً'**
+  String get goToRegister;
 }
 
 class _AppLocalizationsDelegate

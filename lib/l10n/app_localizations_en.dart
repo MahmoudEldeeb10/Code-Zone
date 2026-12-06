@@ -42,6 +42,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get logout => 'Log out';
+
+  @override
   String get errorNoInternet =>
       'No internet connection. Check your network and try again.';
 
@@ -59,6 +62,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorUnknown => 'An unexpected error occurred.';
 
   @override
+  String get errorInvalidCredentials => 'Incorrect email or password.';
+
+  @override
   String get validationRequired => 'This field is required';
 
   @override
@@ -73,4 +79,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get validationPasswordShort =>
       'Password must be at least 8 characters';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get hintEmail => 'example@email.com';
+
+  @override
+  String get hintPassword => '••••••••';
+
+  @override
+  String get loginTagline => 'Every step, new knowledge.';
+
+  @override
+  String get loginWelcome => 'Welcome back 👋';
+
+  @override
+  String get loginSubtitle => 'Log in and continue your learning journey.';
+
+  @override
+  String get forgotPasswordLink => 'Forgot password?';
+
+  @override
+  String get loginButton => 'Log in';
+
+  @override
+  String get loginFooterNote => 'Learn at your own pace and reach your goals.';
+
+  @override
+  String get loginNewHere => 'New to Code Zone?';
+
+  @override
+  String get goToRegister => 'Create an account';
 }

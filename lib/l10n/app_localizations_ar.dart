@@ -42,6 +42,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retry => 'إعادة المحاولة';
 
   @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
   String get errorNoInternet =>
       'لا يوجد اتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.';
 
@@ -58,6 +61,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorUnknown => 'حدث خطأ غير متوقع.';
 
   @override
+  String get errorInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
   String get validationRequired => 'هذا الحقل مطلوب';
 
   @override
@@ -71,4 +78,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get validationPasswordShort => 'كلمة المرور يجب ألا تقل عن 8 أحرف';
+
+  @override
+  String get fieldEmail => 'البريد الإلكتروني';
+
+  @override
+  String get fieldPassword => 'كلمة المرور';
+
+  @override
+  String get hintEmail => 'example@email.com';
+
+  @override
+  String get hintPassword => '••••••••';
+
+  @override
+  String get loginTagline => 'كل خطوة، معرفة جديدة.';
+
+  @override
+  String get loginWelcome => 'أهلاً بعودتك 👋';
+
+  @override
+  String get loginSubtitle => 'سجّل دخولك وكمّل رحلتك في التعلّم.';
+
+  @override
+  String get forgotPasswordLink => 'نسيت كلمة المرور؟';
+
+  @override
+  String get loginButton => 'تسجيل الدخول';
+
+  @override
+  String get loginFooterNote => 'تعلّم بوقتك، وحقّق هدفك على مهلك.';
+
+  @override
+  String get loginNewHere => 'جديد على كود زون؟';
+
+  @override
+  String get goToRegister => 'أنشئ حساباً';
 }
