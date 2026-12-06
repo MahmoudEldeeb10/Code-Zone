@@ -173,6 +173,72 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backToLogin => 'العودة لتسجيل الدخول';
 
   @override
+  String greetingName(String name) {
+    return 'أهلاً، $name';
+  }
+
+  @override
+  String get searchHint => 'ابحث عن كورس أو مادة';
+
+  @override
+  String get categoryAll => 'الكل';
+
+  @override
+  String get categoryMath => 'رياضيات';
+
+  @override
+  String get categoryScience => 'علوم';
+
+  @override
+  String get categoryLanguages => 'لغات';
+
+  @override
+  String get featuredCourses => 'كورسات مختارة لك';
+
+  @override
+  String priceEgp(num price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '$priceString ج.م';
+  }
+
+  @override
+  String lessonsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString درس',
+      many: '$countString درساً',
+      few: '$countString دروس',
+      two: 'درسان',
+      one: 'درس واحد',
+      zero: 'لا توجد دروس',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emptySearchTitle => 'لا توجد نتائج';
+
+  @override
+  String get emptySearchMessage => 'جرّب كلمة بحث أو تصنيفاً آخر.';
+
+  @override
+  String get emptyCoursesTitle => 'لا توجد كورسات حالياً';
+
+  @override
+  String get emptyCoursesMessage => 'سنضيف كورسات جديدة قريباً.';
+
+  @override
+  String get loadErrorTitle => 'تعذّر تحميل البيانات';
+
+  @override
   String get governorateCairo => 'القاهرة';
 
   @override

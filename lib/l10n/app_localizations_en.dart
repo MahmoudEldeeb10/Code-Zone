@@ -174,6 +174,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToLogin => 'Back to login';
 
   @override
+  String greetingName(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get searchHint => 'Search for a course or subject';
+
+  @override
+  String get categoryAll => 'All';
+
+  @override
+  String get categoryMath => 'Math';
+
+  @override
+  String get categoryScience => 'Science';
+
+  @override
+  String get categoryLanguages => 'Languages';
+
+  @override
+  String get featuredCourses => 'Courses picked for you';
+
+  @override
+  String priceEgp(num price) {
+    final intl.NumberFormat priceNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String priceString = priceNumberFormat.format(price);
+
+    return '$priceString EGP';
+  }
+
+  @override
+  String lessonsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString lessons',
+      one: '1 lesson',
+      zero: 'No lessons',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emptySearchTitle => 'No results found';
+
+  @override
+  String get emptySearchMessage => 'Try a different search or category.';
+
+  @override
+  String get emptyCoursesTitle => 'No courses yet';
+
+  @override
+  String get emptyCoursesMessage => 'New courses are coming soon.';
+
+  @override
+  String get loadErrorTitle => 'Couldn\'t load the data';
+
+  @override
   String get governorateCairo => 'Cairo';
 
   @override

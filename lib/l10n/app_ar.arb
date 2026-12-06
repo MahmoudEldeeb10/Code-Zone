@@ -53,6 +53,43 @@
   "resetSentTitle": "تم إرسال الرابط",
   "resetSentMessage": "لو كان هذا البريد مسجّلاً لدينا، ستصلك رسالة فيها خطوات تغيير كلمة المرور.",
   "backToLogin": "العودة لتسجيل الدخول",
+  "greetingName": "أهلاً، {name}",
+  "@greetingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "ابحث عن كورس أو مادة",
+  "categoryAll": "الكل",
+  "categoryMath": "رياضيات",
+  "categoryScience": "علوم",
+  "categoryLanguages": "لغات",
+  "featuredCourses": "كورسات مختارة لك",
+  "priceEgp": "{price} ج.م",
+  "@priceEgp": {
+    "placeholders": {
+      "price": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "lessonsCount": "{count, plural, =0{لا توجد دروس} =1{درس واحد} =2{درسان} few{{count} دروس} many{{count} درساً} other{{count} درس}}",
+  "@lessonsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "emptySearchTitle": "لا توجد نتائج",
+  "emptySearchMessage": "جرّب كلمة بحث أو تصنيفاً آخر.",
+  "emptyCoursesTitle": "لا توجد كورسات حالياً",
+  "emptyCoursesMessage": "سنضيف كورسات جديدة قريباً.",
+  "loadErrorTitle": "تعذّر تحميل البيانات",
   "governorateCairo": "القاهرة",
   "governorateGiza": "الجيزة",
   "governorateAlexandria": "الإسكندرية",

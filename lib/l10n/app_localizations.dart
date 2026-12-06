@@ -416,6 +416,90 @@ abstract class AppLocalizations {
   /// **'العودة لتسجيل الدخول'**
   String get backToLogin;
 
+  /// No description provided for @greetingName.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً، {name}'**
+  String greetingName(String name);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن كورس أو مادة'**
+  String get searchHint;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get categoryAll;
+
+  /// No description provided for @categoryMath.
+  ///
+  /// In ar, this message translates to:
+  /// **'رياضيات'**
+  String get categoryMath;
+
+  /// No description provided for @categoryScience.
+  ///
+  /// In ar, this message translates to:
+  /// **'علوم'**
+  String get categoryScience;
+
+  /// No description provided for @categoryLanguages.
+  ///
+  /// In ar, this message translates to:
+  /// **'لغات'**
+  String get categoryLanguages;
+
+  /// No description provided for @featuredCourses.
+  ///
+  /// In ar, this message translates to:
+  /// **'كورسات مختارة لك'**
+  String get featuredCourses;
+
+  /// No description provided for @priceEgp.
+  ///
+  /// In ar, this message translates to:
+  /// **'{price} ج.م'**
+  String priceEgp(num price);
+
+  /// No description provided for @lessonsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا توجد دروس} =1{درس واحد} =2{درسان} few{{count} دروس} many{{count} درساً} other{{count} درس}}'**
+  String lessonsCount(int count);
+
+  /// No description provided for @emptySearchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج'**
+  String get emptySearchTitle;
+
+  /// No description provided for @emptySearchMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب كلمة بحث أو تصنيفاً آخر.'**
+  String get emptySearchMessage;
+
+  /// No description provided for @emptyCoursesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد كورسات حالياً'**
+  String get emptyCoursesTitle;
+
+  /// No description provided for @emptyCoursesMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنضيف كورسات جديدة قريباً.'**
+  String get emptyCoursesMessage;
+
+  /// No description provided for @loadErrorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل البيانات'**
+  String get loadErrorTitle;
+
   /// No description provided for @governorateCairo.
   ///
   /// In ar, this message translates to:
