@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/localization/error_messages.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/network/app_exception.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/app_snackbar.dart';
 import '../../../../core/widgets/message_view.dart';
 import '../../data/models/course_details_model.dart';
@@ -67,13 +69,10 @@ class _CourseDetailsView extends StatelessWidget {
     CourseDetailsModel details,
     LessonModel lesson,
   ) {
-    final l10n = context.l10n;
-
     if (details.isLessonUnlocked(lesson)) {
-      // TODO(4C): open the video lesson screen.
-      showAppSnackBar(context, l10n.comingSoon);
+      context.push(AppRoutes.learn(details.course.id, lessonId: lesson.id));
     } else {
-      showAppSnackBar(context, l10n.lessonLockedMessage);
+      showAppSnackBar(context, context.l10n.lessonLockedMessage);
     }
   }
 
@@ -127,8 +126,8 @@ class _CourseDetailsView extends StatelessWidget {
       details: details,
       isSubscribing: state.isSubscribing,
       onSubscribe: cubit.subscribe,
-      // TODO(4C): open the first lesson in the video screen.
-      onContinue: () => showAppSnackBar(context, context.l10n.comingSoon),
+      // Opens the next lesson the student should watch.
+      onContinue: () => context.push(AppRoutes.learn(details.course.id)),
     );
 
     final Widget mainContent = Column(

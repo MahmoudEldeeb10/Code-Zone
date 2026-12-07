@@ -314,6 +314,70 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String lessonNumberOfTotal(int number, int total) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Lesson $numberString of $totalString';
+  }
+
+  @override
+  String get tabLessons => 'Lessons';
+
+  @override
+  String get tabAboutLesson => 'About the lesson';
+
+  @override
+  String get yourProgress => 'Your progress';
+
+  @override
+  String completedLessonsOfTotal(int completed, int total) {
+    final intl.NumberFormat completedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String completedString = completedNumberFormat.format(completed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Completed $completedString of $totalString lessons';
+  }
+
+  @override
+  String percentValue(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString%';
+  }
+
+  @override
+  String get videoLoadError => 'Couldn\'t play the video';
+
+  @override
+  String get videoLoadErrorMessage =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get lessonDuration => 'Lesson duration';
+
+  @override
+  String get instructorLabel => 'Instructor';
+
+  @override
+  String get goToCourse => 'View course';
+
+  @override
+  String get lessonLockedTitle => 'This lesson is locked';
+
+  @override
+  String get noLessonsYet => 'No lessons yet';
+
+  @override
   String get governorateCairo => 'Cairo';
 
   @override

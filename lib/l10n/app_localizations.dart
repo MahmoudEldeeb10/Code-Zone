@@ -584,6 +584,84 @@ abstract class AppLocalizations {
   /// **'{hours} و{minutes}'**
   String durationHoursAndMinutes(String hours, String minutes);
 
+  /// No description provided for @lessonNumberOfTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدرس {number} من {total}'**
+  String lessonNumberOfTotal(int number, int total);
+
+  /// No description provided for @tabLessons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدروس'**
+  String get tabLessons;
+
+  /// No description provided for @tabAboutLesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن الدرس'**
+  String get tabAboutLesson;
+
+  /// No description provided for @yourProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدّمك في الكورس'**
+  String get yourProgress;
+
+  /// No description provided for @completedLessonsOfTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكملت {completed} من {total} دروس'**
+  String completedLessonsOfTotal(int completed, int total);
+
+  /// No description provided for @percentValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value}٪'**
+  String percentValue(int value);
+
+  /// No description provided for @videoLoadError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل الفيديو'**
+  String get videoLoadError;
+
+  /// No description provided for @videoLoadErrorMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.'**
+  String get videoLoadErrorMessage;
+
+  /// No description provided for @lessonDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة الدرس'**
+  String get lessonDuration;
+
+  /// No description provided for @instructorLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدرّس'**
+  String get instructorLabel;
+
+  /// No description provided for @goToCourse.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكورس'**
+  String get goToCourse;
+
+  /// No description provided for @lessonLockedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الدرس مقفول'**
+  String get lessonLockedTitle;
+
+  /// No description provided for @noLessonsYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد دروس بعد'**
+  String get noLessonsYet;
+
   /// No description provided for @governorateCairo.
   ///
   /// In ar, this message translates to:

@@ -11,6 +11,7 @@ import '../../features/courses/presentation/screens/courses_screen.dart';
 import '../../features/my_courses/presentation/screens/my_courses_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shell/presentation/main_shell.dart';
+import '../../features/video_player/presentation/screens/lesson_screen.dart';
 import 'app_routes.dart';
 import 'auth_refresh_notifier.dart';
 
@@ -73,6 +74,32 @@ GoRouter createAppRouter(AuthCubit authCubit) {
                             state.pathParameters[AppRoutes.courseIdParam]!,
                       );
                     },
+                    routes: [
+                      // /courses/:courseId/learn
+                      // Continue where the student stopped.
+                      GoRoute(
+                        path: AppRoutes.learnSegment,
+                        builder: (context, state) {
+                          return LessonScreen(
+                            courseId:
+                                state.pathParameters[AppRoutes.courseIdParam]!,
+                          );
+                        },
+                      ),
+                      // /courses/:courseId/learn/:lessonId
+                      GoRoute(
+                        path:
+                            '${AppRoutes.learnSegment}/:${AppRoutes.lessonIdParam}',
+                        builder: (context, state) {
+                          return LessonScreen(
+                            courseId:
+                                state.pathParameters[AppRoutes.courseIdParam]!,
+                            lessonId:
+                                state.pathParameters[AppRoutes.lessonIdParam],
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),

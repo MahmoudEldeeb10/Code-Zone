@@ -14,6 +14,8 @@ import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'features/courses/data/repositories/course_repository.dart';
 import 'features/courses/data/repositories/mock_course_repository.dart';
+import 'features/video_player/data/repositories/local_progress_repository.dart';
+import 'features/video_player/data/repositories/progress_repository.dart';
 import 'l10n/app_localizations.dart';
 
 /// Root of the app: provides the shared objects every screen can use.
@@ -36,6 +38,9 @@ class CodeZoneApp extends StatelessWidget {
         ),
         RepositoryProvider<CourseRepository>(
           create: (_) => MockCourseRepository(storage),
+        ),
+        RepositoryProvider<ProgressRepository>(
+          create: (_) => LocalProgressRepository(storage),
         ),
       ],
       child: MultiBlocProvider(

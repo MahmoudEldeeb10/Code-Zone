@@ -32,4 +32,8 @@ class AppColors {
   static const Color darkErrorLight = Color(0xFF3B2220);
   static const Color darkBorder = Color(0xFF25362F);
   static const Color darkInactiveTrack = Color(0xFF2E403A);
+
+  // ---------- Video player (the same in light and dark mode) ----------
+  static const Color videoBackground = Color(0xFF0F3B31);
+  static const Color videoProgress = Color(0xFF8EDBBF);
 }

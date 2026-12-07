@@ -321,6 +321,70 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String lessonNumberOfTotal(int number, int total) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'الدرس $numberString من $totalString';
+  }
+
+  @override
+  String get tabLessons => 'الدروس';
+
+  @override
+  String get tabAboutLesson => 'عن الدرس';
+
+  @override
+  String get yourProgress => 'تقدّمك في الكورس';
+
+  @override
+  String completedLessonsOfTotal(int completed, int total) {
+    final intl.NumberFormat completedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String completedString = completedNumberFormat.format(completed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'أكملت $completedString من $totalString دروس';
+  }
+
+  @override
+  String percentValue(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString٪';
+  }
+
+  @override
+  String get videoLoadError => 'تعذّر تشغيل الفيديو';
+
+  @override
+  String get videoLoadErrorMessage =>
+      'تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.';
+
+  @override
+  String get lessonDuration => 'مدة الدرس';
+
+  @override
+  String get instructorLabel => 'المدرّس';
+
+  @override
+  String get goToCourse => 'عرض الكورس';
+
+  @override
+  String get lessonLockedTitle => 'هذا الدرس مقفول';
+
+  @override
+  String get noLessonsYet => 'لا توجد دروس بعد';
+
+  @override
   String get governorateCairo => 'القاهرة';
 
   @override

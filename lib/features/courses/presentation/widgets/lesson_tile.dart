@@ -6,7 +6,7 @@ import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/theme/theme_extensions.dart';
 import '../../data/models/lesson_model.dart';
 
-/// One row in the course content list.
+/// One row in a list of lessons.
 class LessonTile extends StatelessWidget {
   const LessonTile({
     super.key,
@@ -15,6 +15,7 @@ class LessonTile extends StatelessWidget {
     required this.isLocked,
     required this.isHighlighted,
     required this.onTap,
+    this.isCompleted = false,
   });
 
   /// The lesson order (1, 2, 3 ...).
@@ -22,8 +23,12 @@ class LessonTile extends StatelessWidget {
   final LessonModel lesson;
   final bool isLocked;
 
-  /// The highlighted row (light green) is the lesson to watch next.
+  /// The highlighted row (light green) is the lesson to watch.
   final bool isHighlighted;
+
+  /// A finished lesson shows a check mark.
+  final bool isCompleted;
+
   final VoidCallback onTap;
 
   @override
@@ -35,6 +40,10 @@ class LessonTile extends StatelessWidget {
         color: isHighlighted ? Colors.transparent : colors.outline,
       ),
     );
+
+    final IconData icon = isLocked
+        ? Icons.lock_outline_rounded
+        : (isCompleted ? Icons.check_circle_rounded : Icons.play_arrow_rounded);
 
     return Material(
       color: isHighlighted ? colors.primaryContainer : colors.surface,
@@ -70,9 +79,7 @@ class LessonTile extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               Icon(
-                isLocked
-                    ? Icons.lock_outline_rounded
-                    : Icons.play_arrow_rounded,
+                icon,
                 color: isLocked ? colors.onSurfaceVariant : colors.primary,
               ),
             ],

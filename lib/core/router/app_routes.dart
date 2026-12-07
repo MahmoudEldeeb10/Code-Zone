@@ -19,8 +19,23 @@ class AppRoutes {
   /// The name of the id inside the course details path.
   static const String courseIdParam = 'courseId';
 
+  /// The name of the id inside the lesson path.
+  static const String lessonIdParam = 'lessonId';
+
+  /// The word in the address of the lesson screen.
+  static const String learnSegment = 'learn';
+
   /// The address of one course, e.g. /courses/bac2-unit1
   static String courseDetails(String courseId) => '$courses/$courseId';
+
+  /// The lesson screen of a course.
+  /// Without [lessonId] it opens the next lesson the student should watch.
+  ///   /courses/bac2-unit1/learn
+  ///   /courses/bac2-unit1/learn/bac2-unit1-lesson-2
+  static String learn(String courseId, {String? lessonId}) {
+    final String base = '$courses/$courseId/$learnSegment';
+    return lessonId == null ? base : '$base/$lessonId';
+  }
 
   /// Pages a logged-out user is allowed to see.
   static const List<String> authPages = [login, register, forgotPassword];

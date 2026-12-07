@@ -12,6 +12,7 @@ class LocalStorage {
   static const String _tokenKey = 'auth_token';
   static const String _userKey = 'saved_user';
   static const String _enrollmentsKey = 'mock_enrollments';
+  static const String _progressKey = 'lesson_progress';
 
   // ---------- Theme ----------
   String? get savedThemeMode => _prefs.getString(_themeKey);
@@ -55,5 +56,13 @@ class LocalStorage {
 
   Future<void> saveEnrollmentsJson(String json) {
     return _prefs.setString(_enrollmentsKey, json);
+  }
+
+  // ---------- Lesson progress (JSON text) ----------
+  // Where the student stopped in each lesson, and which lessons are done.
+  String? get savedProgressJson => _prefs.getString(_progressKey);
+
+  Future<void> saveProgressJson(String json) {
+    return _prefs.setString(_progressKey, json);
   }
 }

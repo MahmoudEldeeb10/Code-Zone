@@ -145,6 +145,51 @@
       }
     }
   },
+  "lessonNumberOfTotal": "الدرس {number} من {total}",
+  "@lessonNumberOfTotal": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tabLessons": "الدروس",
+  "tabAboutLesson": "عن الدرس",
+  "yourProgress": "تقدّمك في الكورس",
+  "completedLessonsOfTotal": "أكملت {completed} من {total} دروس",
+  "@completedLessonsOfTotal": {
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "percentValue": "{value}٪",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "videoLoadError": "تعذّر تشغيل الفيديو",
+  "videoLoadErrorMessage": "تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.",
+  "lessonDuration": "مدة الدرس",
+  "instructorLabel": "المدرّس",
+  "goToCourse": "عرض الكورس",
+  "lessonLockedTitle": "هذا الدرس مقفول",
+  "noLessonsYet": "لا توجد دروس بعد",
   "governorateCairo": "القاهرة",
   "governorateGiza": "الجيزة",
   "governorateAlexandria": "الإسكندرية",
