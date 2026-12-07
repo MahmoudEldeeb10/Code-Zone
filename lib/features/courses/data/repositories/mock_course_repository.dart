@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import '../../../../core/network/app_exception.dart';
 import '../../../../core/storage/local_storage.dart';
 import '../models/course_category.dart';
@@ -7,17 +5,18 @@ import '../models/course_details_model.dart';
 import '../models/course_model.dart';
 import '../models/lesson_model.dart';
 import 'course_repository.dart';
+import 'mock_enrollments.dart';
 
 /// Fake courses used while there is no backend.
 /// NOTE: the texts below are sample content. The real curriculum comes
 /// from the backend later.
 class MockCourseRepository implements CourseRepository {
   MockCourseRepository(
-    this._storage, {
+    LocalStorage storage, {
     this.delay = const Duration(milliseconds: 800),
-  });
+  }) : _enrollments = MockEnrollments(storage);
 
-  final LocalStorage _storage;
+  final MockEnrollments _enrollments;
 
   /// Fake network time. Tests pass Duration.zero to run fast.
   final Duration delay;
@@ -43,7 +42,7 @@ class MockCourseRepository implements CourseRepository {
     return CourseDetailsModel(
       course: course,
       lessons: _buildLessons(course),
-      isEnrolled: _readEnrollments().containsKey(courseId),
+      isEnrolled: _enrollments.isActive(courseId),
     );
   }
 
@@ -52,10 +51,7 @@ class MockCourseRepository implements CourseRepository {
     await Future<void>.delayed(delay);
     if (simulateError) throw const AppException(ExceptionType.noInternet);
 
-    // Saves {courseId: date of subscription}.
-    final Map<String, String> enrollments = _readEnrollments();
-    enrollments[courseId] = DateTime.now().toIso8601String();
-    await _storage.saveEnrollmentsJson(jsonEncode(enrollments));
+    await _enrollments.subscribe(courseId);
   }
 
   // ---------- Helpers ----------
@@ -65,12 +61,6 @@ class MockCourseRepository implements CourseRepository {
       if (course.id == courseId) return course;
     }
     return null;
-  }
-
-  Map<String, String> _readEnrollments() {
-    final String? json = _storage.savedEnrollmentsJson;
-    if (json == null) return {};
-    return Map<String, String>.from(jsonDecode(json) as Map);
   }
 
   /// Creates the lessons of a course from the titles below.

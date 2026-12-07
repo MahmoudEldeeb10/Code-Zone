@@ -378,6 +378,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLessonsYet => 'No lessons yet';
 
   @override
+  String get myCoursesSubtitle =>
+      'All your courses and your next steps in one place.';
+
+  @override
+  String get statCoursesSubscribed => 'Courses subscribed';
+
+  @override
+  String get statLessonsCompleted => 'Lessons completed';
+
+  @override
+  String completedOfTotal(int completed, int total) {
+    final intl.NumberFormat completedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String completedString = completedNumberFormat.format(completed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$completedString of $totalString';
+  }
+
+  @override
+  String get yourCurrentCourses => 'Your courses';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusExpired => 'Expired';
+
+  @override
+  String subscriptionRenews(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Monthly subscription • Renews on $dateString';
+  }
+
+  @override
+  String subscriptionEnded(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Monthly subscription • Ended on $dateString';
+  }
+
+  @override
+  String lessonsWaiting(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString lessons waiting',
+      one: '1 lesson waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notStartedYet => 'Not started yet';
+
+  @override
+  String get allLessonsCompleted => 'All lessons completed';
+
+  @override
+  String get startFirstLesson => 'Start the first lesson';
+
+  @override
+  String get reviewCourse => 'Review the course';
+
+  @override
+  String get renewSubscription => 'Renew subscription';
+
+  @override
+  String get myCoursesFooter =>
+      'You can follow your courses anytime, anywhere.';
+
+  @override
+  String get noSubscriptionsTitle => 'No subscriptions yet';
+
+  @override
+  String get noSubscriptionsMessage =>
+      'Subscribe to a course to start. Your progress will appear here.';
+
+  @override
+  String get browseCourses => 'Browse courses';
+
+  @override
   String get governorateCairo => 'Cairo';
 
   @override

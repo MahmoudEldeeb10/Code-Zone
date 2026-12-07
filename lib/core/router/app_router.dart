@@ -59,6 +59,7 @@ GoRouter createAppRouter(AuthCubit authCubit) {
           return MainShell(navigationShell: navigationShell);
         },
         branches: [
+          // ---------- Tab 1: Courses ----------
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -105,14 +106,43 @@ GoRouter createAppRouter(AuthCubit authCubit) {
               ),
             ],
           ),
+
+          // ---------- Tab 2: My courses ----------
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: AppRoutes.myCourses,
                 builder: (context, state) => const MyCoursesScreen(),
+                routes: [
+                  // /my-courses/:courseId/learn
+                  GoRoute(
+                    path:
+                        ':${AppRoutes.courseIdParam}/${AppRoutes.learnSegment}',
+                    builder: (context, state) {
+                      return LessonScreen(
+                        courseId:
+                            state.pathParameters[AppRoutes.courseIdParam]!,
+                      );
+                    },
+                  ),
+                  // /my-courses/:courseId/learn/:lessonId
+                  GoRoute(
+                    path:
+                        ':${AppRoutes.courseIdParam}/${AppRoutes.learnSegment}/:${AppRoutes.lessonIdParam}',
+                    builder: (context, state) {
+                      return LessonScreen(
+                        courseId:
+                            state.pathParameters[AppRoutes.courseIdParam]!,
+                        lessonId: state.pathParameters[AppRoutes.lessonIdParam],
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),
+
+          // ---------- Tab 3: Account ----------
           StatefulShellBranch(
             routes: [
               GoRoute(

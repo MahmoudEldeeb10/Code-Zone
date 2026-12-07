@@ -28,12 +28,19 @@ class AppRoutes {
   /// The address of one course, e.g. /courses/bac2-unit1
   static String courseDetails(String courseId) => '$courses/$courseId';
 
-  /// The lesson screen of a course.
+  /// The lesson screen of a course, opened from the "Courses" tab.
   /// Without [lessonId] it opens the next lesson the student should watch.
   ///   /courses/bac2-unit1/learn
   ///   /courses/bac2-unit1/learn/bac2-unit1-lesson-2
   static String learn(String courseId, {String? lessonId}) {
     final String base = '$courses/$courseId/$learnSegment';
+    return lessonId == null ? base : '$base/$lessonId';
+  }
+
+  /// The same lesson screen, opened from the "My courses" tab,
+  /// so the back button returns to "My courses".
+  static String myCoursesLearn(String courseId, {String? lessonId}) {
+    final String base = '$myCourses/$courseId/$learnSegment';
     return lessonId == null ? base : '$base/$lessonId';
   }
 

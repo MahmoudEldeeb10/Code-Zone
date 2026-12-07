@@ -662,6 +662,120 @@ abstract class AppLocalizations {
   /// **'لا توجد دروس بعد'**
   String get noLessonsYet;
 
+  /// No description provided for @myCoursesSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل كورساتك، وخطواتك الجاية في مكان واحد.'**
+  String get myCoursesSubtitle;
+
+  /// No description provided for @statCoursesSubscribed.
+  ///
+  /// In ar, this message translates to:
+  /// **'كورسات مشترك بها'**
+  String get statCoursesSubscribed;
+
+  /// No description provided for @statLessonsCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'دروس مكتملة'**
+  String get statLessonsCompleted;
+
+  /// No description provided for @completedOfTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{completed} من {total}'**
+  String completedOfTotal(int completed, int total);
+
+  /// No description provided for @yourCurrentCourses.
+  ///
+  /// In ar, this message translates to:
+  /// **'كورساتك الحالية'**
+  String get yourCurrentCourses;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get statusActive;
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهي'**
+  String get statusExpired;
+
+  /// No description provided for @subscriptionRenews.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتراك شهري • يتجدد في {date}'**
+  String subscriptionRenews(DateTime date);
+
+  /// No description provided for @subscriptionEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتراك شهري • انتهى في {date}'**
+  String subscriptionEnded(DateTime date);
+
+  /// No description provided for @lessonsWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{درس واحد في الانتظار} =2{درسان في الانتظار} few{{count} دروس في الانتظار} many{{count} درساً في الانتظار} other{{count} درس في الانتظار}}'**
+  String lessonsWaiting(int count);
+
+  /// No description provided for @notStartedYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تبدأ بعد'**
+  String get notStartedYet;
+
+  /// No description provided for @allLessonsCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكملت كل الدروس'**
+  String get allLessonsCompleted;
+
+  /// No description provided for @startFirstLesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ أول درس'**
+  String get startFirstLesson;
+
+  /// No description provided for @reviewCourse.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الكورس'**
+  String get reviewCourse;
+
+  /// No description provided for @renewSubscription.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدّد الاشتراك'**
+  String get renewSubscription;
+
+  /// No description provided for @myCoursesFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تتابع كورساتك في أي وقت ومن أي مكان.'**
+  String get myCoursesFooter;
+
+  /// No description provided for @noSubscriptionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد اشتراكات بعد'**
+  String get noSubscriptionsTitle;
+
+  /// No description provided for @noSubscriptionsMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشترك في كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.'**
+  String get noSubscriptionsMessage;
+
+  /// No description provided for @browseCourses.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفّح الكورسات'**
+  String get browseCourses;
+
   /// No description provided for @governorateCairo.
   ///
   /// In ar, this message translates to:

@@ -385,6 +385,98 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noLessonsYet => 'لا توجد دروس بعد';
 
   @override
+  String get myCoursesSubtitle => 'كل كورساتك، وخطواتك الجاية في مكان واحد.';
+
+  @override
+  String get statCoursesSubscribed => 'كورسات مشترك بها';
+
+  @override
+  String get statLessonsCompleted => 'دروس مكتملة';
+
+  @override
+  String completedOfTotal(int completed, int total) {
+    final intl.NumberFormat completedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String completedString = completedNumberFormat.format(completed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$completedString من $totalString';
+  }
+
+  @override
+  String get yourCurrentCourses => 'كورساتك الحالية';
+
+  @override
+  String get statusActive => 'نشط';
+
+  @override
+  String get statusExpired => 'منتهي';
+
+  @override
+  String subscriptionRenews(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'اشتراك شهري • يتجدد في $dateString';
+  }
+
+  @override
+  String subscriptionEnded(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'اشتراك شهري • انتهى في $dateString';
+  }
+
+  @override
+  String lessonsWaiting(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString درس في الانتظار',
+      many: '$countString درساً في الانتظار',
+      few: '$countString دروس في الانتظار',
+      two: 'درسان في الانتظار',
+      one: 'درس واحد في الانتظار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notStartedYet => 'لم تبدأ بعد';
+
+  @override
+  String get allLessonsCompleted => 'أكملت كل الدروس';
+
+  @override
+  String get startFirstLesson => 'ابدأ أول درس';
+
+  @override
+  String get reviewCourse => 'مراجعة الكورس';
+
+  @override
+  String get renewSubscription => 'جدّد الاشتراك';
+
+  @override
+  String get myCoursesFooter => 'تقدر تتابع كورساتك في أي وقت ومن أي مكان.';
+
+  @override
+  String get noSubscriptionsTitle => 'لا توجد اشتراكات بعد';
+
+  @override
+  String get noSubscriptionsMessage =>
+      'اشترك في كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.';
+
+  @override
+  String get browseCourses => 'تصفّح الكورسات';
+
+  @override
   String get governorateCairo => 'القاهرة';
 
   @override

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/localization/l10n_extension.dart';
 import '../../../core/theme/theme_extensions.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/tab_refresh_notifier.dart';
 
 /// The frame around the three main tabs.
 /// Mobile: bottom bar. Tablet: small side rail. Desktop: full sidebar.
@@ -14,12 +16,15 @@ class MainShell extends StatelessWidget {
   /// Provided by go_router. It shows the current tab and switches tabs.
   final StatefulNavigationShell navigationShell;
 
-  void _onTabSelected(int index) {
+  void _onTabSelected(BuildContext context, int index) {
     // Tapping the current tab again goes back to its first page.
     navigationShell.goBranch(
       index,
       initialLocation: index == navigationShell.currentIndex,
     );
+
+    // Tell the tabs which one was opened, so they can reload their data.
+    context.read<TabRefreshNotifier>().tabSelected(index);
   }
 
   @override
@@ -43,7 +48,7 @@ class MainShell extends StatelessWidget {
         body: navigationShell,
         bottomNavigationBar: NavigationBar(
           selectedIndex: navigationShell.currentIndex,
-          onDestinationSelected: _onTabSelected,
+          onDestinationSelected: (index) => _onTabSelected(context, index),
           destinations: [
             for (final item in items)
               NavigationDestination(
@@ -64,7 +69,7 @@ class MainShell extends StatelessWidget {
         children: [
           NavigationRail(
             selectedIndex: navigationShell.currentIndex,
-            onDestinationSelected: _onTabSelected,
+            onDestinationSelected: (index) => _onTabSelected(context, index),
             extended: isDesktop,
             labelType: isDesktop
                 ? NavigationRailLabelType.none

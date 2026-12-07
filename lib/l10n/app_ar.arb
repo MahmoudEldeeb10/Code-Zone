@@ -190,6 +190,61 @@
   "goToCourse": "عرض الكورس",
   "lessonLockedTitle": "هذا الدرس مقفول",
   "noLessonsYet": "لا توجد دروس بعد",
+  "myCoursesSubtitle": "كل كورساتك، وخطواتك الجاية في مكان واحد.",
+  "statCoursesSubscribed": "كورسات مشترك بها",
+  "statLessonsCompleted": "دروس مكتملة",
+  "completedOfTotal": "{completed} من {total}",
+  "@completedOfTotal": {
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "yourCurrentCourses": "كورساتك الحالية",
+  "statusActive": "نشط",
+  "statusExpired": "منتهي",
+  "subscriptionRenews": "اشتراك شهري • يتجدد في {date}",
+  "@subscriptionRenews": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMMd"
+      }
+    }
+  },
+  "subscriptionEnded": "اشتراك شهري • انتهى في {date}",
+  "@subscriptionEnded": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMMd"
+      }
+    }
+  },
+  "lessonsWaiting": "{count, plural, =1{درس واحد في الانتظار} =2{درسان في الانتظار} few{{count} دروس في الانتظار} many{{count} درساً في الانتظار} other{{count} درس في الانتظار}}",
+  "@lessonsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "notStartedYet": "لم تبدأ بعد",
+  "allLessonsCompleted": "أكملت كل الدروس",
+  "startFirstLesson": "ابدأ أول درس",
+  "reviewCourse": "مراجعة الكورس",
+  "renewSubscription": "جدّد الاشتراك",
+  "myCoursesFooter": "تقدر تتابع كورساتك في أي وقت ومن أي مكان.",
+  "noSubscriptionsTitle": "لا توجد اشتراكات بعد",
+  "noSubscriptionsMessage": "اشترك في كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.",
+  "browseCourses": "تصفّح الكورسات",
   "governorateCairo": "القاهرة",
   "governorateGiza": "الجيزة",
   "governorateAlexandria": "الإسكندرية",
