@@ -18,6 +18,9 @@ import 'features/courses/data/repositories/mock_course_repository.dart';
 import 'features/courses/data/repositories/mock_enrollments.dart';
 import 'features/my_courses/data/repositories/mock_my_courses_repository.dart';
 import 'features/my_courses/data/repositories/my_courses_repository.dart';
+import 'features/profile/data/repositories/mock_profile_repository.dart';
+import 'features/profile/data/repositories/profile_repository.dart';
+import 'features/profile/presentation/cubit/settings_cubit.dart';
 import 'features/video_player/data/repositories/local_progress_repository.dart';
 import 'features/video_player/data/repositories/progress_repository.dart';
 import 'l10n/app_localizations.dart';
@@ -60,11 +63,15 @@ class CodeZoneApp extends StatelessWidget {
             );
           },
         ),
+        RepositoryProvider<ProfileRepository>(
+          create: (_) => MockProfileRepository(storage),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => ThemeCubit(storage)),
           BlocProvider(create: (_) => LocaleCubit(storage)),
+          BlocProvider(create: (_) => SettingsCubit(storage)),
           BlocProvider(
             // lazy: false = create it now, so the session check starts at
             // app launch (not when a screen asks for it).

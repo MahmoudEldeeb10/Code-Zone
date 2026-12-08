@@ -9,6 +9,10 @@ import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/courses/presentation/screens/course_details_screen.dart';
 import '../../features/courses/presentation/screens/courses_screen.dart';
 import '../../features/my_courses/presentation/screens/my_courses_screen.dart';
+import '../../features/profile/presentation/screens/change_password_screen.dart';
+import '../../features/profile/presentation/screens/edit_profile_screen.dart';
+import '../../features/profile/presentation/screens/help_support_screen.dart';
+import '../../features/profile/presentation/screens/privacy_policy_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shell/presentation/main_shell.dart';
 import '../../features/video_player/presentation/screens/lesson_screen.dart';
@@ -148,6 +152,24 @@ GoRouter createAppRouter(AuthCubit authCubit) {
               GoRoute(
                 path: AppRoutes.account,
                 builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.editProfileSegment,
+                    builder: (context, state) => const EditProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: AppRoutes.changePasswordSegment,
+                    builder: (context, state) => const ChangePasswordScreen(),
+                  ),
+                  GoRoute(
+                    path: AppRoutes.helpSupportSegment,
+                    builder: (context, state) => const HelpSupportScreen(),
+                  ),
+                  GoRoute(
+                    path: AppRoutes.privacyPolicySegment,
+                    builder: (context, state) => const PrivacyPolicyScreen(),
+                  ),
+                ],
               ),
             ],
           ),

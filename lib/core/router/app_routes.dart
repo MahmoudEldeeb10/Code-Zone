@@ -16,6 +16,18 @@ class AppRoutes {
   static const String myCourses = '/my-courses';
   static const String account = '/account';
 
+  // Pages inside the account tab.
+  // The "segment" is the last part, used when we build the router.
+  static const String editProfileSegment = 'edit-profile';
+  static const String changePasswordSegment = 'change-password';
+  static const String helpSupportSegment = 'help';
+  static const String privacyPolicySegment = 'privacy';
+
+  static const String editProfile = '$account/$editProfileSegment';
+  static const String changePassword = '$account/$changePasswordSegment';
+  static const String helpSupport = '$account/$helpSupportSegment';
+  static const String privacyPolicy = '$account/$privacyPolicySegment';
+
   /// The name of the id inside the course details path.
   static const String courseIdParam = 'courseId';
 

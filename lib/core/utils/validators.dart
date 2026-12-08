@@ -54,4 +54,16 @@ class Validators {
     if (text.length < 8) return l10n.validationPasswordShort;
     return null;
   }
+
+  /// The "confirm password" field must be the same as the [original].
+  static String? confirmPassword(
+    String? value,
+    String original,
+    AppLocalizations l10n,
+  ) {
+    final String text = value ?? '';
+    if (text.isEmpty) return l10n.validationRequired;
+    if (text != original) return l10n.validationPasswordMismatch;
+    return null;
+  }
 }

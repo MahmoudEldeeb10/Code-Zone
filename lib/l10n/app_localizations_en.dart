@@ -81,6 +81,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Password must be at least 8 characters';
 
   @override
+  String get validationPasswordMismatch => 'The passwords do not match';
+
+  @override
   String get fieldEmail => 'Email';
 
   @override
@@ -467,6 +470,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get browseCourses => 'Browse courses';
+
+  @override
+  String get editProfile => 'Edit';
+
+  @override
+  String memberSince(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Student account • Member since $dateString';
+  }
+
+  @override
+  String get preferencesSection => 'App and learning preferences';
+
+  @override
+  String get lessonNotifications => 'Lesson notifications';
+
+  @override
+  String get wifiOnlyDownloads => 'Download over Wi-Fi only';
+
+  @override
+  String get defaultVideoQuality => 'Default video quality';
+
+  @override
+  String get qualityAuto => 'Auto';
+
+  @override
+  String get quality1080 => '1080p';
+
+  @override
+  String get quality720 => '720p';
+
+  @override
+  String get quality480 => '480p';
+
+  @override
+  String get quality360 => '360p';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get helpSupport => 'Help & support';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get logoutConfirmMessage => 'Do you want to log out of your account?';
+
+  @override
+  String get chooseLanguage => 'Choose language';
+
+  @override
+  String get chooseQuality => 'Choose quality';
+
+  @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get profileUpdated => 'Your details were updated';
+
+  @override
+  String get changePasswordSubtitle =>
+      'Choose a strong password of at least 8 characters.';
+
+  @override
+  String get fieldCurrentPassword => 'Current password';
+
+  @override
+  String get fieldNewPassword => 'New password';
+
+  @override
+  String get fieldConfirmPassword => 'Confirm new password';
+
+  @override
+  String get passwordChanged => 'Password changed';
+
+  @override
+  String get errorWrongCurrentPassword => 'The current password is incorrect.';
+
+  @override
+  String get helpFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get helpContactTitle => 'Contact us';
+
+  @override
+  String get helpContactHint => 'Tap any option to copy it.';
+
+  @override
+  String get copiedMessage => 'Copied';
+
+  @override
+  String get faq1Question => 'How do I subscribe to a course?';
+
+  @override
+  String get faq1Answer =>
+      'Open the course from the Courses tab, then tap \"Subscribe now\" on the details page.';
+
+  @override
+  String get faq2Question => 'What happens when my subscription ends?';
+
+  @override
+  String get faq2Answer =>
+      'Subscriptions are monthly. After it ends you can renew it from the course page, and your progress stays saved.';
+
+  @override
+  String get faq3Question => 'The video does not play. What should I do?';
+
+  @override
+  String get faq3Answer =>
+      'Check your internet connection, then tap \"Try again\" on the video screen.';
+
+  @override
+  String get faq4Question => 'How do I change the app language?';
+
+  @override
+  String get faq4Answer =>
+      'In the Account tab, tap \"App language\" and choose Arabic or English.';
+
+  @override
+  String get privacyIntro =>
+      'We care about your privacy. This page briefly explains how we handle your data.';
+
+  @override
+  String get privacyDataTitle => 'The data we collect';
+
+  @override
+  String get privacyDataBody =>
+      'We collect your name, email, phone number and governorate to create your account, and your lesson progress to show it to you.';
+
+  @override
+  String get privacyUseTitle => 'How we use your data';
+
+  @override
+  String get privacyUseBody =>
+      'We use your data to run your account, show your progress and improve the learning experience.';
+
+  @override
+  String get privacyChoicesTitle => 'Your choices';
+
+  @override
+  String get privacyChoicesBody =>
+      'You can edit your details from the Account page, and contact us with any question about your data.';
 
   @override
   String get governorateCairo => 'Cairo';

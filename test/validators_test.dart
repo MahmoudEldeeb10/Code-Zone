@@ -52,6 +52,23 @@ void main() {
     });
   });
 
+  group('Validators.confirmPassword', () {
+    test('rejects an empty value', () {
+      expect(Validators.confirmPassword('', '12345678', l10n), isNotNull);
+    });
+
+    test('rejects a different password', () {
+      expect(
+        Validators.confirmPassword('12345679', '12345678', l10n),
+        isNotNull,
+      );
+    });
+
+    test('accepts the same password', () {
+      expect(Validators.confirmPassword('12345678', '12345678', l10n), isNull);
+    });
+  });
+
   group('Validators.fullName', () {
     test('rejects very short names', () {
       expect(Validators.fullName('Al', l10n), isNotNull);

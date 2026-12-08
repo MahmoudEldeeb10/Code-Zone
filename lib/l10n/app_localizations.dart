@@ -236,6 +236,12 @@ abstract class AppLocalizations {
   /// **'كلمة المرور يجب ألا تقل عن 8 أحرف'**
   String get validationPasswordShort;
 
+  /// No description provided for @validationPasswordMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور غير متطابقتين'**
+  String get validationPasswordMismatch;
+
   /// No description provided for @fieldEmail.
   ///
   /// In ar, this message translates to:
@@ -775,6 +781,282 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تصفّح الكورسات'**
   String get browseCourses;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get editProfile;
+
+  /// No description provided for @memberSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب طالب • عضو منذ {date}'**
+  String memberSince(DateTime date);
+
+  /// No description provided for @preferencesSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفضيلات التطبيق والتعلّم'**
+  String get preferencesSection;
+
+  /// No description provided for @lessonNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات الدروس'**
+  String get lessonNotifications;
+
+  /// No description provided for @wifiOnlyDownloads.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنزيل عبر Wi-Fi فقط'**
+  String get wifiOnlyDownloads;
+
+  /// No description provided for @defaultVideoQuality.
+  ///
+  /// In ar, this message translates to:
+  /// **'جودة الفيديو الافتراضية'**
+  String get defaultVideoQuality;
+
+  /// No description provided for @qualityAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get qualityAuto;
+
+  /// No description provided for @quality1080.
+  ///
+  /// In ar, this message translates to:
+  /// **'1080p'**
+  String get quality1080;
+
+  /// No description provided for @quality720.
+  ///
+  /// In ar, this message translates to:
+  /// **'720p'**
+  String get quality720;
+
+  /// No description provided for @quality480.
+  ///
+  /// In ar, this message translates to:
+  /// **'480p'**
+  String get quality480;
+
+  /// No description provided for @quality360.
+  ///
+  /// In ar, this message translates to:
+  /// **'360p'**
+  String get quality360;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير كلمة المرور'**
+  String get changePassword;
+
+  /// No description provided for @helpSupport.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة والدعم'**
+  String get helpSupport;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get privacyPolicy;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد تسجيل الخروج من حسابك؟'**
+  String get logoutConfirmMessage;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر اللغة'**
+  String get chooseLanguage;
+
+  /// No description provided for @chooseQuality.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الجودة'**
+  String get chooseQuality;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملف الشخصي'**
+  String get editProfileTitle;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التغييرات'**
+  String get saveChanges;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث بياناتك'**
+  String get profileUpdated;
+
+  /// No description provided for @changePasswordSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر كلمة مرور قوية لا تقل عن 8 أحرف.'**
+  String get changePasswordSubtitle;
+
+  /// No description provided for @fieldCurrentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية'**
+  String get fieldCurrentPassword;
+
+  /// No description provided for @fieldNewPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الجديدة'**
+  String get fieldNewPassword;
+
+  /// No description provided for @fieldConfirmPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة المرور الجديدة'**
+  String get fieldConfirmPassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير كلمة المرور'**
+  String get passwordChanged;
+
+  /// No description provided for @errorWrongCurrentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية غير صحيحة.'**
+  String get errorWrongCurrentPassword;
+
+  /// No description provided for @helpFaqTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسئلة شائعة'**
+  String get helpFaqTitle;
+
+  /// No description provided for @helpContactTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل معنا'**
+  String get helpContactTitle;
+
+  /// No description provided for @helpContactHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على أي وسيلة لنسخها.'**
+  String get helpContactHint;
+
+  /// No description provided for @copiedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ'**
+  String get copiedMessage;
+
+  /// No description provided for @faq1Question.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف أشترك في كورس؟'**
+  String get faq1Question;
+
+  /// No description provided for @faq1Answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الكورس من تاب الكورسات، ثم اضغط «اشترك الآن» في صفحة التفاصيل.'**
+  String get faq1Answer;
+
+  /// No description provided for @faq2Question.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا يحدث عند انتهاء الاشتراك؟'**
+  String get faq2Question;
+
+  /// No description provided for @faq2Answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاشتراك شهري. بعد انتهائه تقدر تجدّده من صفحة الكورس، وتقدّمك يفضل محفوظاً.'**
+  String get faq2Answer;
+
+  /// No description provided for @faq3Question.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفيديو لا يعمل، ماذا أفعل؟'**
+  String get faq3Question;
+
+  /// No description provided for @faq3Answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكد من اتصالك بالإنترنت ثم اضغط «إعادة المحاولة» في شاشة الفيديو.'**
+  String get faq3Answer;
+
+  /// No description provided for @faq4Question.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف أغيّر لغة التطبيق؟'**
+  String get faq4Question;
+
+  /// No description provided for @faq4Answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'من تاب الحساب، اضغط على «لغة التطبيق» واختر العربية أو English.'**
+  String get faq4Answer;
+
+  /// No description provided for @privacyIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهتم بخصوصيتك. توضّح هذه الصفحة باختصار كيف نتعامل مع بياناتك.'**
+  String get privacyIntro;
+
+  /// No description provided for @privacyDataTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات التي نجمعها'**
+  String get privacyDataTitle;
+
+  /// No description provided for @privacyDataBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نجمع اسمك وبريدك الإلكتروني ورقم هاتفك ومحافظتك لإنشاء حسابك، وتقدّمك في الدروس لنعرضه لك.'**
+  String get privacyDataBody;
+
+  /// No description provided for @privacyUseTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف نستخدم بياناتك'**
+  String get privacyUseTitle;
+
+  /// No description provided for @privacyUseBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نستخدم بياناتك لتشغيل حسابك وعرض تقدّمك وتحسين تجربة التعلّم.'**
+  String get privacyUseBody;
+
+  /// No description provided for @privacyChoicesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياراتك'**
+  String get privacyChoicesTitle;
+
+  /// No description provided for @privacyChoicesBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تعدّل بياناتك من صفحة الحساب، وتتواصل معنا لأي استفسار عن بياناتك.'**
+  String get privacyChoicesBody;
 
   /// No description provided for @governorateCairo.
   ///

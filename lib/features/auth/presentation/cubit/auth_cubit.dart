@@ -30,6 +30,12 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthState(status: AuthStatus.authenticated, user: user));
   }
 
+  /// Called after the student edits his profile, so the new name and details
+  /// show everywhere in the app.
+  void updateUser(UserModel user) {
+    emit(AuthState(status: AuthStatus.authenticated, user: user));
+  }
+
   Future<void> logout() async {
     await _repository.logout();
     emit(const AuthState(status: AuthStatus.unauthenticated));

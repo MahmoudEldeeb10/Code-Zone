@@ -11,6 +11,7 @@ class AppDropdownField extends StatelessWidget {
     required this.hint,
     required this.items,
     required this.onChanged,
+    this.initialValue,
     this.validator,
     this.enabled = true,
   });
@@ -19,6 +20,10 @@ class AppDropdownField extends StatelessWidget {
   final String hint;
   final List<DropdownMenuItem<String>> items;
   final ValueChanged<String?> onChanged;
+
+  /// The value selected when the screen opens (must be one of the items).
+  final String? initialValue;
+
   final FormFieldValidator<String>? validator;
   final bool enabled;
 
@@ -35,6 +40,7 @@ class AppDropdownField extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         DropdownButtonFormField<String>(
+          initialValue: initialValue,
           items: items,
           onChanged: enabled ? onChanged : null,
           validator: validator,

@@ -80,6 +80,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get validationPasswordShort => 'كلمة المرور يجب ألا تقل عن 8 أحرف';
 
   @override
+  String get validationPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
   String get fieldEmail => 'البريد الإلكتروني';
 
   @override
@@ -475,6 +478,157 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get browseCourses => 'تصفّح الكورسات';
+
+  @override
+  String get editProfile => 'تعديل';
+
+  @override
+  String memberSince(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'حساب طالب • عضو منذ $dateString';
+  }
+
+  @override
+  String get preferencesSection => 'تفضيلات التطبيق والتعلّم';
+
+  @override
+  String get lessonNotifications => 'إشعارات الدروس';
+
+  @override
+  String get wifiOnlyDownloads => 'التنزيل عبر Wi-Fi فقط';
+
+  @override
+  String get defaultVideoQuality => 'جودة الفيديو الافتراضية';
+
+  @override
+  String get qualityAuto => 'تلقائي';
+
+  @override
+  String get quality1080 => '1080p';
+
+  @override
+  String get quality720 => '720p';
+
+  @override
+  String get quality480 => '480p';
+
+  @override
+  String get quality360 => '360p';
+
+  @override
+  String get changePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get helpSupport => 'المساعدة والدعم';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get logoutConfirmMessage => 'هل تريد تسجيل الخروج من حسابك؟';
+
+  @override
+  String get chooseLanguage => 'اختر اللغة';
+
+  @override
+  String get chooseQuality => 'اختر الجودة';
+
+  @override
+  String get editProfileTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get profileUpdated => 'تم تحديث بياناتك';
+
+  @override
+  String get changePasswordSubtitle => 'اختر كلمة مرور قوية لا تقل عن 8 أحرف.';
+
+  @override
+  String get fieldCurrentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get fieldNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get fieldConfirmPassword => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get passwordChanged => 'تم تغيير كلمة المرور';
+
+  @override
+  String get errorWrongCurrentPassword => 'كلمة المرور الحالية غير صحيحة.';
+
+  @override
+  String get helpFaqTitle => 'أسئلة شائعة';
+
+  @override
+  String get helpContactTitle => 'تواصل معنا';
+
+  @override
+  String get helpContactHint => 'اضغط على أي وسيلة لنسخها.';
+
+  @override
+  String get copiedMessage => 'تم النسخ';
+
+  @override
+  String get faq1Question => 'كيف أشترك في كورس؟';
+
+  @override
+  String get faq1Answer =>
+      'افتح الكورس من تاب الكورسات، ثم اضغط «اشترك الآن» في صفحة التفاصيل.';
+
+  @override
+  String get faq2Question => 'ماذا يحدث عند انتهاء الاشتراك؟';
+
+  @override
+  String get faq2Answer =>
+      'الاشتراك شهري. بعد انتهائه تقدر تجدّده من صفحة الكورس، وتقدّمك يفضل محفوظاً.';
+
+  @override
+  String get faq3Question => 'الفيديو لا يعمل، ماذا أفعل؟';
+
+  @override
+  String get faq3Answer =>
+      'تأكد من اتصالك بالإنترنت ثم اضغط «إعادة المحاولة» في شاشة الفيديو.';
+
+  @override
+  String get faq4Question => 'كيف أغيّر لغة التطبيق؟';
+
+  @override
+  String get faq4Answer =>
+      'من تاب الحساب، اضغط على «لغة التطبيق» واختر العربية أو English.';
+
+  @override
+  String get privacyIntro =>
+      'نهتم بخصوصيتك. توضّح هذه الصفحة باختصار كيف نتعامل مع بياناتك.';
+
+  @override
+  String get privacyDataTitle => 'البيانات التي نجمعها';
+
+  @override
+  String get privacyDataBody =>
+      'نجمع اسمك وبريدك الإلكتروني ورقم هاتفك ومحافظتك لإنشاء حسابك، وتقدّمك في الدروس لنعرضه لك.';
+
+  @override
+  String get privacyUseTitle => 'كيف نستخدم بياناتك';
+
+  @override
+  String get privacyUseBody =>
+      'نستخدم بياناتك لتشغيل حسابك وعرض تقدّمك وتحسين تجربة التعلّم.';
+
+  @override
+  String get privacyChoicesTitle => 'اختياراتك';
+
+  @override
+  String get privacyChoicesBody =>
+      'تقدر تعدّل بياناتك من صفحة الحساب، وتتواصل معنا لأي استفسار عن بياناتك.';
 
   @override
   String get governorateCairo => 'القاهرة';
