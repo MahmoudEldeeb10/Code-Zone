@@ -9,11 +9,15 @@ import 'core/router/app_router.dart';
 import 'core/storage/local_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
+import 'core/utils/tab_refresh_notifier.dart';
 import 'features/auth/data/repositories/auth_repository.dart';
 import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'features/courses/data/repositories/course_repository.dart';
 import 'features/courses/data/repositories/mock_course_repository.dart';
+import 'features/courses/data/repositories/mock_enrollments.dart';
+import 'features/my_courses/data/repositories/mock_my_courses_repository.dart';
+import 'features/my_courses/data/repositories/my_courses_repository.dart';
 import 'features/video_player/data/repositories/local_progress_repository.dart';
 import 'features/video_player/data/repositories/progress_repository.dart';
 import 'l10n/app_localizations.dart';
@@ -31,6 +35,11 @@ class CodeZoneApp extends StatelessWidget {
         RepositoryProvider<LocalStorage>.value(value: storage),
         RepositoryProvider<ApiClient>(create: (_) => ApiClient(storage)),
 
+        // Tells the tabs which tab was opened (to reload their data).
+        RepositoryProvider<TabRefreshNotifier>(
+          create: (_) => TabRefreshNotifier(),
+        ),
+
         // THE SWAP POINT: when the backend is ready, replace each mock with
         // the real repository here (one line each) and no screen changes.
         RepositoryProvider<AuthRepository>(
@@ -41,6 +50,15 @@ class CodeZoneApp extends StatelessWidget {
         ),
         RepositoryProvider<ProgressRepository>(
           create: (_) => LocalProgressRepository(storage),
+        ),
+        RepositoryProvider<MyCoursesRepository>(
+          create: (context) {
+            return MockMyCoursesRepository(
+              courseRepository: context.read<CourseRepository>(),
+              progressRepository: context.read<ProgressRepository>(),
+              enrollments: MockEnrollments(storage),
+            );
+          },
         ),
       ],
       child: MultiBlocProvider(
