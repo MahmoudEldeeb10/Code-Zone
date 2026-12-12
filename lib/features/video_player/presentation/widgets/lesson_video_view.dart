@@ -51,6 +51,15 @@ class _LessonVideoViewState extends State<LessonVideoView> {
     _start();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    // The tab of this screen is hidden (the student opened another tab):
+    // stop the video, so the sound does not continue in the background.
+    if (!TickerMode.valuesOf(context).enabled) _player.pause();
+  }
+
   /// Loads the video. Also used by the retry button.
   void _start() {
     _player.initialize(widget.lesson.videoUrl, startAt: _lastSaved);

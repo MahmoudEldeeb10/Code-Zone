@@ -53,7 +53,6 @@ class SettingsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String? value = this.value;
-    final Widget? trailing = this.trailing;
 
     return InkWell(
       onTap: onTap,
@@ -75,7 +74,8 @@ class SettingsRow extends StatelessWidget {
                 const SizedBox(width: AppSpacing.md),
                 Text(value, style: context.text.bodySmall),
               ],
-              if (trailing != null) trailing,
+              // The "?" adds the widget only if it is not null.
+              ?trailing,
               if (showChevron)
                 Icon(
                   Icons.chevron_right_rounded,

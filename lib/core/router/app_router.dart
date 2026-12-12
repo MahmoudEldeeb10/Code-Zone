@@ -18,6 +18,7 @@ import '../../features/shell/presentation/main_shell.dart';
 import '../../features/video_player/presentation/screens/lesson_screen.dart';
 import 'app_routes.dart';
 import 'auth_refresh_notifier.dart';
+import '../../features/shell/presentation/animated_branch_container.dart';
 
 /// Creates the app router. It needs the [AuthCubit] to know who is logged in.
 GoRouter createAppRouter(AuthCubit authCubit) {
@@ -58,7 +59,13 @@ GoRouter createAppRouter(AuthCubit authCubit) {
       ),
 
       // The three main tabs. Each branch keeps its own state.
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
+        navigatorContainerBuilder: (context, navigationShell, children) {
+          return AnimatedBranchContainer(
+            currentIndex: navigationShell.currentIndex,
+            children: children,
+          );
+        },
         builder: (context, state, navigationShell) {
           return MainShell(navigationShell: navigationShell);
         },
