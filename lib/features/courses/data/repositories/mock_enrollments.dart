@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import '../../../../core/storage/local_storage.dart';
 
-/// The fake "subscriptions table" kept on this device (mock only).
-/// The real backend will keep the subscriptions on the server.
+/// The fake "purchases table" kept on this device (mock only).
+/// The real backend will keep the purchases on the server.
 class MockEnrollments {
   MockEnrollments(this._storage);
 
   final LocalStorage _storage;
 
-  /// {courseId: the date the subscription started}
+  /// {courseId: the date the course was bought}
   Map<String, DateTime> readAll() {
     final String? json = _storage.savedEnrollmentsJson;
     if (json == null) return {};
@@ -22,10 +22,10 @@ class MockEnrollments {
     };
   }
 
-  /// Starts (or renews) the subscription from now.
+  /// Saves the purchase. Buying the same course twice keeps the first date.
   Future<void> subscribe(String courseId) {
     final Map<String, DateTime> all = readAll();
-    all[courseId] = DateTime.now();
+    all.putIfAbsent(courseId, DateTime.now);
 
     return _storage.saveEnrollmentsJson(
       jsonEncode({
@@ -35,20 +35,6 @@ class MockEnrollments {
     );
   }
 
-  /// A subscription lasts one month.
-  static DateTime expiryOf(DateTime startedAt) {
-    return DateTime(
-      startedAt.year,
-      startedAt.month + 1, // Month 13 becomes January of the next year.
-      startedAt.day,
-      startedAt.hour,
-      startedAt.minute,
-    );
-  }
-
-  /// True if the course was subscribed and the month has not ended yet.
-  bool isActive(String courseId) {
-    final DateTime? startedAt = readAll()[courseId];
-    return startedAt != null && DateTime.now().isBefore(expiryOf(startedAt));
-  }
+  /// A purchase never expires: bought once means open forever.
+  bool isPurchased(String courseId) => readAll().containsKey(courseId);
 }

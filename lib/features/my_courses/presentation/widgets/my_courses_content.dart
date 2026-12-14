@@ -63,8 +63,8 @@ class MyCoursesContent extends StatelessWidget {
             hasScrollBody: false,
             child: MessageView(
               icon: Icons.card_membership_outlined,
-              title: l10n.noSubscriptionsTitle,
-              message: l10n.noSubscriptionsMessage,
+              title: l10n.noCoursesTitle,
+              message: l10n.noCoursesMessage,
               actionLabel: l10n.browseCourses,
               onAction: () => context.go(AppRoutes.courses),
             ),
@@ -84,13 +84,11 @@ class MyCoursesContent extends StatelessWidget {
 
     Widget buildCard(BuildContext context, int index) {
       final SubscriptionModel subscription = subscriptions[index];
-      final bool isActive = state.isActive(subscription);
 
       return SubscriptionCard(
         key: ValueKey(subscription.course.id),
         subscription: subscription,
-        isActive: isActive,
-        onPressed: () => _openCourse(context, subscription, isActive),
+        onPressed: () => _openCourse(context, subscription),
       );
     }
 
@@ -102,7 +100,7 @@ class MyCoursesContent extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               StatsCard(
-                activeCount: state.activeCount,
+                coursesCount: state.coursesCount,
                 completedLessons: state.completedLessons,
                 totalLessons: state.totalLessons,
               ),
@@ -152,15 +150,8 @@ class MyCoursesContent extends StatelessWidget {
   Future<void> _openCourse(
     BuildContext context,
     SubscriptionModel subscription,
-    bool isActive,
   ) async {
     final String courseId = subscription.course.id;
-
-    // An ended subscription goes to the course page, where it can be renewed.
-    if (!isActive) {
-      context.go(AppRoutes.courseDetails(courseId));
-      return;
-    }
 
     // The lesson screen opens inside this tab, so "back" returns here.
     await context.push(AppRoutes.myCoursesLearn(courseId));

@@ -38,8 +38,7 @@ class MockMyCoursesRepository implements MyCoursesRepository {
       for (final CourseDetailsModel details in detailsList)
         SubscriptionModel(
           course: details.course,
-          startedAt: enrollments[details.course.id]!,
-          expiresAt: MockEnrollments.expiryOf(enrollments[details.course.id]!),
+          purchasedAt: enrollments[details.course.id]!,
           totalLessons: details.lessons.length,
           completedLessons: details.lessons
               .where((l) => completed.contains(l.id))

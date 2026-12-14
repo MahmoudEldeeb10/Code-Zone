@@ -60,7 +60,7 @@ class _CourseDetailsView extends StatelessWidget {
 
     showAppSnackBar(
       context,
-      error != null ? error.localized(l10n) : l10n.subscribeSuccess,
+      error != null ? error.localized(l10n) : l10n.purchaseSuccess,
     );
   }
 

@@ -260,26 +260,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutInstructor => 'About the instructor';
 
   @override
-  String subscribeButton(num price) {
+  String buyButton(num price) {
     final intl.NumberFormat priceNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String priceString = priceNumberFormat.format(price);
 
-    return 'Subscribe now • $priceString EGP';
+    return 'Buy course for $priceString EGP';
   }
 
   @override
   String get continueLearning => 'Continue learning';
 
   @override
-  String get subscribedBadge => 'Subscribed';
+  String get purchasedBadge => 'Purchased';
 
   @override
-  String get subscribeSuccess => 'Subscribed successfully';
+  String get purchaseSuccess => 'Course purchased successfully';
 
   @override
-  String get lessonLockedMessage =>
-      'Subscribe to the course to unlock this lesson';
+  String get lessonLockedMessage => 'Buy the course to unlock this lesson';
 
   @override
   String durationMinutes(int minutes) {
@@ -385,7 +384,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'All your courses and your next steps in one place.';
 
   @override
-  String get statCoursesSubscribed => 'Courses subscribed';
+  String get statCoursesPurchased => 'Courses purchased';
 
   @override
   String get statLessonsCompleted => 'Lessons completed';
@@ -406,26 +405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourCurrentCourses => 'Your courses';
 
   @override
-  String get statusActive => 'Active';
-
-  @override
-  String get statusExpired => 'Expired';
-
-  @override
-  String subscriptionRenews(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'Monthly subscription • Renews on $dateString';
-  }
-
-  @override
-  String subscriptionEnded(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'Monthly subscription • Ended on $dateString';
-  }
+  String get lifetimeAccess => 'Lifetime access after purchase';
 
   @override
   String lessonsWaiting(int count) {
@@ -455,18 +435,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewCourse => 'Review the course';
 
   @override
-  String get renewSubscription => 'Renew subscription';
-
-  @override
   String get myCoursesFooter =>
       'You can follow your courses anytime, anywhere.';
 
   @override
-  String get noSubscriptionsTitle => 'No subscriptions yet';
+  String get noCoursesTitle => 'You haven\'t bought any course yet';
 
   @override
-  String get noSubscriptionsMessage =>
-      'Subscribe to a course to start. Your progress will appear here.';
+  String get noCoursesMessage =>
+      'Buy a course to get started. Your progress will appear here.';
 
   @override
   String get browseCourses => 'Browse courses';
@@ -571,18 +548,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copiedMessage => 'Copied';
 
   @override
-  String get faq1Question => 'How do I subscribe to a course?';
+  String get faq1Question => 'How do I buy a course?';
 
   @override
   String get faq1Answer =>
-      'Open the course from the Courses tab, then tap \"Subscribe now\" on the details page.';
+      'Open the course from the Courses tab, then tap \"Buy course\" on the details page.';
 
   @override
-  String get faq2Question => 'What happens when my subscription ends?';
+  String get faq2Question => 'Does the course stay available after I buy it?';
 
   @override
   String get faq2Answer =>
-      'Subscriptions are monthly. After it ends you can renew it from the course page, and your progress stays saved.';
+      'Yes. You pay once for each course and it stays available forever, with no renewal. Your progress stays saved.';
 
   @override
   String get faq3Question => 'The video does not play. What should I do?';

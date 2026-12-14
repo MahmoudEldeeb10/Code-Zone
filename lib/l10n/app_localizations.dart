@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @navMyCourses.
   ///
   /// In ar, this message translates to:
-  /// **'اشتراكاتي'**
+  /// **'كورساتي'**
   String get navMyCourses;
 
   /// No description provided for @navAccount.
@@ -542,11 +542,11 @@ abstract class AppLocalizations {
   /// **'عن المدرّس'**
   String get aboutInstructor;
 
-  /// No description provided for @subscribeButton.
+  /// No description provided for @buyButton.
   ///
   /// In ar, this message translates to:
-  /// **'اشترك الآن • {price} ج.م'**
-  String subscribeButton(num price);
+  /// **'اشترِ الكورس بـ {price} ج.م'**
+  String buyButton(num price);
 
   /// No description provided for @continueLearning.
   ///
@@ -554,22 +554,22 @@ abstract class AppLocalizations {
   /// **'متابعة التعلّم'**
   String get continueLearning;
 
-  /// No description provided for @subscribedBadge.
+  /// No description provided for @purchasedBadge.
   ///
   /// In ar, this message translates to:
-  /// **'مشترك'**
-  String get subscribedBadge;
+  /// **'تم الشراء'**
+  String get purchasedBadge;
 
-  /// No description provided for @subscribeSuccess.
+  /// No description provided for @purchaseSuccess.
   ///
   /// In ar, this message translates to:
-  /// **'تم الاشتراك بنجاح'**
-  String get subscribeSuccess;
+  /// **'تم شراء الكورس بنجاح'**
+  String get purchaseSuccess;
 
   /// No description provided for @lessonLockedMessage.
   ///
   /// In ar, this message translates to:
-  /// **'اشترك في الكورس لفتح هذا الدرس'**
+  /// **'اشترِ الكورس لفتح هذا الدرس'**
   String get lessonLockedMessage;
 
   /// No description provided for @durationMinutes.
@@ -674,11 +674,11 @@ abstract class AppLocalizations {
   /// **'كل كورساتك، وخطواتك الجاية في مكان واحد.'**
   String get myCoursesSubtitle;
 
-  /// No description provided for @statCoursesSubscribed.
+  /// No description provided for @statCoursesPurchased.
   ///
   /// In ar, this message translates to:
-  /// **'كورسات مشترك بها'**
-  String get statCoursesSubscribed;
+  /// **'كورسات اشتريتها'**
+  String get statCoursesPurchased;
 
   /// No description provided for @statLessonsCompleted.
   ///
@@ -698,29 +698,11 @@ abstract class AppLocalizations {
   /// **'كورساتك الحالية'**
   String get yourCurrentCourses;
 
-  /// No description provided for @statusActive.
+  /// No description provided for @lifetimeAccess.
   ///
   /// In ar, this message translates to:
-  /// **'نشط'**
-  String get statusActive;
-
-  /// No description provided for @statusExpired.
-  ///
-  /// In ar, this message translates to:
-  /// **'منتهي'**
-  String get statusExpired;
-
-  /// No description provided for @subscriptionRenews.
-  ///
-  /// In ar, this message translates to:
-  /// **'اشتراك شهري • يتجدد في {date}'**
-  String subscriptionRenews(DateTime date);
-
-  /// No description provided for @subscriptionEnded.
-  ///
-  /// In ar, this message translates to:
-  /// **'اشتراك شهري • انتهى في {date}'**
-  String subscriptionEnded(DateTime date);
+  /// **'وصول دائم بعد الشراء'**
+  String get lifetimeAccess;
 
   /// No description provided for @lessonsWaiting.
   ///
@@ -752,29 +734,23 @@ abstract class AppLocalizations {
   /// **'مراجعة الكورس'**
   String get reviewCourse;
 
-  /// No description provided for @renewSubscription.
-  ///
-  /// In ar, this message translates to:
-  /// **'جدّد الاشتراك'**
-  String get renewSubscription;
-
   /// No description provided for @myCoursesFooter.
   ///
   /// In ar, this message translates to:
   /// **'تقدر تتابع كورساتك في أي وقت ومن أي مكان.'**
   String get myCoursesFooter;
 
-  /// No description provided for @noSubscriptionsTitle.
+  /// No description provided for @noCoursesTitle.
   ///
   /// In ar, this message translates to:
-  /// **'لا توجد اشتراكات بعد'**
-  String get noSubscriptionsTitle;
+  /// **'لسه ماشتريتش أي كورس'**
+  String get noCoursesTitle;
 
-  /// No description provided for @noSubscriptionsMessage.
+  /// No description provided for @noCoursesMessage.
   ///
   /// In ar, this message translates to:
-  /// **'اشترك في كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.'**
-  String get noSubscriptionsMessage;
+  /// **'اشترِ كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.'**
+  String get noCoursesMessage;
 
   /// No description provided for @browseCourses.
   ///
@@ -971,25 +947,25 @@ abstract class AppLocalizations {
   /// No description provided for @faq1Question.
   ///
   /// In ar, this message translates to:
-  /// **'كيف أشترك في كورس؟'**
+  /// **'كيف أشتري كورس؟'**
   String get faq1Question;
 
   /// No description provided for @faq1Answer.
   ///
   /// In ar, this message translates to:
-  /// **'افتح الكورس من تاب الكورسات، ثم اضغط «اشترك الآن» في صفحة التفاصيل.'**
+  /// **'افتح الكورس من تاب الكورسات، ثم اضغط «اشترِ الكورس» في صفحة التفاصيل.'**
   String get faq1Answer;
 
   /// No description provided for @faq2Question.
   ///
   /// In ar, this message translates to:
-  /// **'ماذا يحدث عند انتهاء الاشتراك؟'**
+  /// **'هل يفضل الكورس متاحاً بعد الشراء؟'**
   String get faq2Question;
 
   /// No description provided for @faq2Answer.
   ///
   /// In ar, this message translates to:
-  /// **'الاشتراك شهري. بعد انتهائه تقدر تجدّده من صفحة الكورس، وتقدّمك يفضل محفوظاً.'**
+  /// **'أيوه، بتدفع مرة واحدة بس لكل كورس، وبيفضل متاح لك دايماً من غير تجديد، وتقدّمك يفضل محفوظاً.'**
   String get faq2Answer;
 
   /// No description provided for @faq3Question.

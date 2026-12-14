@@ -42,8 +42,8 @@ class MockCourseRepository implements CourseRepository {
     return CourseDetailsModel(
       course: course,
       lessons: _buildLessons(course),
-      isEnrolled: _enrollments.isActive(courseId),
-    );
+      isEnrolled: _enrollments.isPurchased(courseId),
+          );
   }
 
   @override

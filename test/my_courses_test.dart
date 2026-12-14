@@ -33,18 +33,23 @@ void main() {
   });
 
   group('MockEnrollments', () {
-    test('a subscription lasts one month', () {
-      expect(
-        MockEnrollments.expiryOf(DateTime(2026, 7, 1)),
-        DateTime(2026, 8, 1),
-      );
+    test('a bought course is purchased', () async {
+      final enrollments = MockEnrollments(storage);
+      expect(enrollments.isPurchased('bac2-unit1'), isFalse);
+
+      await enrollments.subscribe('bac2-unit1');
+
+      expect(enrollments.isPurchased('bac2-unit1'), isTrue);
     });
 
-    test('December rolls over to January of the next year', () {
-      expect(
-        MockEnrollments.expiryOf(DateTime(2026, 12, 5)),
-        DateTime(2027, 1, 5),
-      );
+    test('buying twice keeps the first purchase date', () async {
+      final enrollments = MockEnrollments(storage);
+      await enrollments.subscribe('bac2-unit1');
+      final first = enrollments.readAll()['bac2-unit1'];
+
+      await enrollments.subscribe('bac2-unit1');
+
+      expect(enrollments.readAll()['bac2-unit1'], first);
     });
   });
 
@@ -64,19 +69,6 @@ void main() {
       expect(subscription.isFinished, isFalse);
     });
 
-    test('is active until the expiry date', () async {
-      await courses.subscribe('bac2-unit1');
-      final subscription = (await repository.getSubscriptions()).single;
-
-      expect(subscription.isActiveAt(DateTime.now()), isTrue);
-      expect(
-        subscription.isActiveAt(
-          subscription.expiresAt.add(const Duration(days: 1)),
-        ),
-        isFalse,
-      );
-    });
-
     test('fromJson reads all the fields', () {
       final subscription = SubscriptionModel.fromJson({
         'course': {
@@ -91,15 +83,14 @@ void main() {
           'duration_minutes': 80,
           'preview_text': 'x',
         },
-        'started_at': '2026-07-01T00:00:00.000',
-        'expires_at': '2026-08-01T00:00:00.000',
+        'purchased_at': '2026-07-01T00:00:00.000',
         'completed_lessons': 2,
         'total_lessons': 4,
       });
 
       expect(subscription.course.id, 'c1');
       expect(subscription.progress, 0.5);
-      expect(subscription.expiresAt, DateTime(2026, 8, 1));
+      expect(subscription.purchasedAt, DateTime(2026, 7, 1));
     });
   });
 
@@ -108,18 +99,15 @@ void main() {
       expect(await repository.getSubscriptions(), isEmpty);
     });
 
-    test(
-      'an ended subscription is not a subscription for the course page',
-      () async {
-        await storage.saveEnrollmentsJson(
-          jsonEncode({'bac2-unit1': '2020-01-01T00:00:00.000'}),
-        );
+    test('a course bought long ago is still open (no expiry)', () async {
+      await storage.saveEnrollmentsJson(
+        jsonEncode({'bac2-unit1': '2020-01-01T00:00:00.000'}),
+      );
 
-        final details = await courses.getCourseDetails('bac2-unit1');
+      final details = await courses.getCourseDetails('bac2-unit1');
 
-        expect(details.isEnrolled, isFalse);
-      },
-    );
+      expect(details.isEnrolled, isTrue);
+    });
 
     test('a failure in the courses is passed on as an AppException', () async {
       await courses.subscribe('bac2-unit1');
@@ -139,35 +127,30 @@ void main() {
       await cubit.loadSubscriptions();
 
       expect(cubit.state.status, MyCoursesStatus.success);
-      expect(cubit.state.activeCount, 2);
+      expect(cubit.state.coursesCount, 2);
       expect(cubit.state.completedLessons, 1);
       expect(cubit.state.totalLessons, 7);
 
       await cubit.close();
     });
 
-    test(
-      'active subscriptions come first and ended ones are not counted',
-      () async {
-        await storage.saveEnrollmentsJson(
-          jsonEncode({
-            'prep1-unit1': '2020-01-01T00:00:00.000', // ended long ago
-            'bac2-unit1': DateTime.now().toIso8601String(),
-          }),
-        );
+    test('the newest purchase comes first and all are counted', () async {
+      await storage.saveEnrollmentsJson(
+        jsonEncode({
+          'prep1-unit1': '2020-01-01T00:00:00.000', // bought long ago
+          'bac2-unit1': DateTime.now().toIso8601String(),
+        }),
+      );
 
-        final cubit = MyCoursesCubit(repository);
-        await cubit.loadSubscriptions();
+      final cubit = MyCoursesCubit(repository);
+      await cubit.loadSubscriptions();
 
-        final first = cubit.state.subscriptions.first;
-        expect(first.course.id, 'bac2-unit1');
-        expect(cubit.state.isActive(first), isTrue);
-        expect(cubit.state.isActive(cubit.state.subscriptions.last), isFalse);
-        expect(cubit.state.activeCount, 1);
+      expect(cubit.state.subscriptions.first.course.id, 'bac2-unit1');
+      expect(cubit.state.subscriptions.last.course.id, 'prep1-unit1');
+      expect(cubit.state.coursesCount, 2);
 
-        await cubit.close();
-      },
-    );
+      await cubit.close();
+    });
 
     test('emits failure when the first load fails', () async {
       await courses.subscribe('bac2-unit1');

@@ -15,7 +15,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navCourses => 'الكورسات';
 
   @override
-  String get navMyCourses => 'اشتراكاتي';
+  String get navMyCourses => 'كورساتي';
 
   @override
   String get navAccount => 'الحساب';
@@ -262,25 +262,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutInstructor => 'عن المدرّس';
 
   @override
-  String subscribeButton(num price) {
+  String buyButton(num price) {
     final intl.NumberFormat priceNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String priceString = priceNumberFormat.format(price);
 
-    return 'اشترك الآن • $priceString ج.م';
+    return 'اشترِ الكورس بـ $priceString ج.م';
   }
 
   @override
   String get continueLearning => 'متابعة التعلّم';
 
   @override
-  String get subscribedBadge => 'مشترك';
+  String get purchasedBadge => 'تم الشراء';
 
   @override
-  String get subscribeSuccess => 'تم الاشتراك بنجاح';
+  String get purchaseSuccess => 'تم شراء الكورس بنجاح';
 
   @override
-  String get lessonLockedMessage => 'اشترك في الكورس لفتح هذا الدرس';
+  String get lessonLockedMessage => 'اشترِ الكورس لفتح هذا الدرس';
 
   @override
   String durationMinutes(int minutes) {
@@ -391,7 +391,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get myCoursesSubtitle => 'كل كورساتك، وخطواتك الجاية في مكان واحد.';
 
   @override
-  String get statCoursesSubscribed => 'كورسات مشترك بها';
+  String get statCoursesPurchased => 'كورسات اشتريتها';
 
   @override
   String get statLessonsCompleted => 'دروس مكتملة';
@@ -412,26 +412,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yourCurrentCourses => 'كورساتك الحالية';
 
   @override
-  String get statusActive => 'نشط';
-
-  @override
-  String get statusExpired => 'منتهي';
-
-  @override
-  String subscriptionRenews(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'اشتراك شهري • يتجدد في $dateString';
-  }
-
-  @override
-  String subscriptionEnded(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'اشتراك شهري • انتهى في $dateString';
-  }
+  String get lifetimeAccess => 'وصول دائم بعد الشراء';
 
   @override
   String lessonsWaiting(int count) {
@@ -464,17 +445,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviewCourse => 'مراجعة الكورس';
 
   @override
-  String get renewSubscription => 'جدّد الاشتراك';
-
-  @override
   String get myCoursesFooter => 'تقدر تتابع كورساتك في أي وقت ومن أي مكان.';
 
   @override
-  String get noSubscriptionsTitle => 'لا توجد اشتراكات بعد';
+  String get noCoursesTitle => 'لسه ماشتريتش أي كورس';
 
   @override
-  String get noSubscriptionsMessage =>
-      'اشترك في كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.';
+  String get noCoursesMessage => 'اشترِ كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.';
 
   @override
   String get browseCourses => 'تصفّح الكورسات';
@@ -578,18 +555,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get copiedMessage => 'تم النسخ';
 
   @override
-  String get faq1Question => 'كيف أشترك في كورس؟';
+  String get faq1Question => 'كيف أشتري كورس؟';
 
   @override
   String get faq1Answer =>
-      'افتح الكورس من تاب الكورسات، ثم اضغط «اشترك الآن» في صفحة التفاصيل.';
+      'افتح الكورس من تاب الكورسات، ثم اضغط «اشترِ الكورس» في صفحة التفاصيل.';
 
   @override
-  String get faq2Question => 'ماذا يحدث عند انتهاء الاشتراك؟';
+  String get faq2Question => 'هل يفضل الكورس متاحاً بعد الشراء؟';
 
   @override
   String get faq2Answer =>
-      'الاشتراك شهري. بعد انتهائه تقدر تجدّده من صفحة الكورس، وتقدّمك يفضل محفوظاً.';
+      'أيوه، بتدفع مرة واحدة بس لكل كورس، وبيفضل متاح لك دايماً من غير تجديد، وتقدّمك يفضل محفوظاً.';
 
   @override
   String get faq3Question => 'الفيديو لا يعمل، ماذا أفعل؟';

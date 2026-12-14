@@ -2,29 +2,23 @@ import 'package:equatable/equatable.dart';
 
 import '../../../courses/data/models/course_model.dart';
 
-/// One course the student subscribed to, with his progress in it.
+/// One course the student bought, with his progress in it.
+/// A purchase never expires, so there is no end date here.
 class SubscriptionModel extends Equatable {
   const SubscriptionModel({
     required this.course,
-    required this.startedAt,
-    required this.expiresAt,
+    required this.purchasedAt,
     required this.completedLessons,
     required this.totalLessons,
   });
 
   final CourseModel course;
 
-  /// When the subscription started.
-  final DateTime startedAt;
-
-  /// When it renews (or ended, if this date is in the past).
-  final DateTime expiresAt;
+  /// When the student bought the course.
+  final DateTime purchasedAt;
 
   final int completedLessons;
   final int totalLessons;
-
-  /// True if the subscription has not ended at the moment [now].
-  bool isActiveAt(DateTime now) => now.isBefore(expiresAt);
 
   /// From 0.0 to 1.0.
   double get progress {
@@ -42,8 +36,7 @@ class SubscriptionModel extends Equatable {
   factory SubscriptionModel.fromJson(Map<String, dynamic> json) {
     return SubscriptionModel(
       course: CourseModel.fromJson(json['course'] as Map<String, dynamic>),
-      startedAt: DateTime.parse(json['started_at'] as String),
-      expiresAt: DateTime.parse(json['expires_at'] as String),
+      purchasedAt: DateTime.parse(json['purchased_at'] as String),
       completedLessons: json['completed_lessons'] as int,
       totalLessons: json['total_lessons'] as int,
     );
@@ -52,8 +45,7 @@ class SubscriptionModel extends Equatable {
   @override
   List<Object?> get props => [
     course,
-    startedAt,
-    expiresAt,
+    purchasedAt,
     completedLessons,
     totalLessons,
   ];

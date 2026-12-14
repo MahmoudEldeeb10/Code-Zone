@@ -34,7 +34,7 @@ class CourseInfoSection extends StatelessWidget {
             _Pill(label: l10n.categoryName(course.category)),
             if (details.isEnrolled)
               _Pill(
-                label: l10n.subscribedBadge,
+                label: l10n.purchasedBadge,
                 isFilled: true,
                 icon: Icons.check_rounded,
               ),

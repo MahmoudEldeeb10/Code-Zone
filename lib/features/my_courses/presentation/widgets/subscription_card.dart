@@ -7,20 +7,15 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../courses/presentation/category_names.dart';
 import '../../data/models/subscription_model.dart';
 
-/// One subscribed course: status, renewal date, progress and the main button.
+/// One bought course: grade, lifetime access note, progress and the button.
 class SubscriptionCard extends StatelessWidget {
   const SubscriptionCard({
     super.key,
     required this.subscription,
-    required this.isActive,
     required this.onPressed,
   });
 
   final SubscriptionModel subscription;
-
-  /// False when the subscription has ended.
-  final bool isActive;
-
   final VoidCallback onPressed;
 
   @override
@@ -28,41 +23,23 @@ class SubscriptionCard extends StatelessWidget {
     final l10n = context.l10n;
     final course = subscription.course;
 
-    final String renewalText = isActive
-        ? l10n.subscriptionRenews(subscription.expiresAt)
-        : l10n.subscriptionEnded(subscription.expiresAt);
-
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.categoryName(course.category),
-                        style: context.text.bodySmall?.copyWith(
-                          color: context.colors.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(course.title, style: context.text.titleLarge),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                _StatusChip(isActive: isActive),
-              ],
+            Text(
+              l10n.categoryName(course.category),
+              style: context.text.bodySmall?.copyWith(
+                color: context.colors.primary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(course.title, style: context.text.titleLarge),
             const SizedBox(height: AppSpacing.sm),
-            Text(renewalText, style: context.text.bodySmall),
+            Text(l10n.lifetimeAccess, style: context.text.bodySmall),
             const SizedBox(height: AppSpacing.md),
             Text(_progressText(l10n), style: context.text.bodySmall),
             const SizedBox(height: AppSpacing.sm),
@@ -97,40 +74,8 @@ class SubscriptionCard extends StatelessWidget {
   }
 
   String _buttonLabel(AppLocalizations l10n) {
-    if (!isActive) return l10n.renewSubscription;
     if (subscription.isFinished) return l10n.reviewCourse;
     if (subscription.isStarted) return l10n.continueLearning;
     return l10n.startFirstLesson;
-  }
-}
-
-/// The small label "Active" (green) or "Expired" (red).
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.isActive});
-
-  final bool isActive;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: isActive ? colors.primaryContainer : colors.errorContainer,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Text(
-        isActive ? l10n.statusActive : l10n.statusExpired,
-        style: context.text.labelMedium?.copyWith(
-          fontWeight: FontWeight.w700,
-          color: isActive ? colors.primary : colors.error,
-        ),
-      ),
-    );
   }
 }

@@ -5,7 +5,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../data/models/course_details_model.dart';
 
 /// The main action of the details screen.
-/// Not subscribed: "Subscribe now • price". Subscribed: "Continue learning".
+/// Not bought: "Buy course for price". Bought: "Continue learning".
 class EnrollButton extends StatelessWidget {
   const EnrollButton({
     super.key,
@@ -29,7 +29,7 @@ class EnrollButton extends StatelessWidget {
     }
 
     return AppButton(
-      label: l10n.subscribeButton(details.course.price),
+      label: l10n.buyButton(details.course.price),
       isLoading: isSubscribing,
       onPressed: onSubscribe,
     );

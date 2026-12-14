@@ -5,7 +5,7 @@ import '../../data/models/subscription_model.dart';
 import '../../data/repositories/my_courses_repository.dart';
 import 'my_courses_state.dart';
 
-/// Loads the student's subscriptions with his progress.
+/// Loads the courses the student bought, with his progress.
 class MyCoursesCubit extends Cubit<MyCoursesState> {
   MyCoursesCubit(this._repository) : super(const MyCoursesState());
 
@@ -20,15 +20,13 @@ class MyCoursesCubit extends Cubit<MyCoursesState> {
     if (!hasData) emit(state.copyWith(status: MyCoursesStatus.loading));
 
     try {
-      final DateTime now = DateTime.now();
       final List<SubscriptionModel> list = await _repository.getSubscriptions();
       if (isClosed) return;
 
       emit(
         MyCoursesState(
           status: MyCoursesStatus.success,
-          subscriptions: _sorted(list, now),
-          now: now,
+          subscriptions: _sorted(list),
         ),
       );
     } on AppException catch (error) {
@@ -45,18 +43,10 @@ class MyCoursesCubit extends Cubit<MyCoursesState> {
     }
   }
 
-  /// Active subscriptions first (the one that renews soonest on top),
-  /// then the ended ones.
-  List<SubscriptionModel> _sorted(List<SubscriptionModel> list, DateTime now) {
+  /// The most recently bought course comes first.
+  List<SubscriptionModel> _sorted(List<SubscriptionModel> list) {
     final List<SubscriptionModel> sorted = [...list];
-
-    sorted.sort((a, b) {
-      final bool aActive = a.isActiveAt(now);
-      final bool bActive = b.isActiveAt(now);
-      if (aActive != bActive) return aActive ? -1 : 1;
-      return a.expiresAt.compareTo(b.expiresAt);
-    });
-
+    sorted.sort((a, b) => b.purchasedAt.compareTo(a.purchasedAt));
     return sorted;
   }
 }

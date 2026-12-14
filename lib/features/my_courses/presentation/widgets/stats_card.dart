@@ -8,12 +8,12 @@ import '../../../../core/theme/theme_extensions.dart';
 class StatsCard extends StatelessWidget {
   const StatsCard({
     super.key,
-    required this.activeCount,
+    required this.coursesCount,
     required this.completedLessons,
     required this.totalLessons,
   });
 
-  final int activeCount;
+  final int coursesCount;
   final int completedLessons;
   final int totalLessons;
 
@@ -37,8 +37,8 @@ class StatsCard extends StatelessWidget {
           children: [
             Expanded(
               child: _Stat(
-                value: '$activeCount',
-                label: l10n.statCoursesSubscribed,
+                value: '$coursesCount',
+                label: l10n.statCoursesPurchased,
               ),
             ),
             VerticalDivider(

@@ -2,7 +2,7 @@
   "@@locale": "ar",
   "appName": "كود زون",
   "navCourses": "الكورسات",
-  "navMyCourses": "اشتراكاتي",
+  "navMyCourses": "كورساتي",
   "navAccount": "الحساب",
   "homeGreeting": "ماذا ستتعلّم اليوم؟",
   "settingsDarkMode": "الوضع الداكن",
@@ -104,8 +104,8 @@
   },
   "courseContent": "محتوى الكورس",
   "aboutInstructor": "عن المدرّس",
-  "subscribeButton": "اشترك الآن • {price} ج.م",
-  "@subscribeButton": {
+  "buyButton": "اشترِ الكورس بـ {price} ج.م",
+  "@buyButton": {
     "placeholders": {
       "price": {
         "type": "num",
@@ -114,9 +114,9 @@
     }
   },
   "continueLearning": "متابعة التعلّم",
-  "subscribedBadge": "مشترك",
-  "subscribeSuccess": "تم الاشتراك بنجاح",
-  "lessonLockedMessage": "اشترك في الكورس لفتح هذا الدرس",
+  "purchasedBadge": "تم الشراء",
+  "purchaseSuccess": "تم شراء الكورس بنجاح",
+  "lessonLockedMessage": "اشترِ الكورس لفتح هذا الدرس",
   "durationMinutes": "{minutes, plural, =1{دقيقة} =2{دقيقتان} few{{minutes} دقائق} many{{minutes} دقيقة} other{{minutes} دقيقة}}",
   "@durationMinutes": {
     "placeholders": {
@@ -192,7 +192,7 @@
   "lessonLockedTitle": "هذا الدرس مقفول",
   "noLessonsYet": "لا توجد دروس بعد",
   "myCoursesSubtitle": "كل كورساتك، وخطواتك الجاية في مكان واحد.",
-  "statCoursesSubscribed": "كورسات مشترك بها",
+  "statCoursesPurchased": "كورسات اشتريتها",
   "statLessonsCompleted": "دروس مكتملة",
   "completedOfTotal": "{completed} من {total}",
   "@completedOfTotal": {
@@ -208,26 +208,7 @@
     }
   },
   "yourCurrentCourses": "كورساتك الحالية",
-  "statusActive": "نشط",
-  "statusExpired": "منتهي",
-  "subscriptionRenews": "اشتراك شهري • يتجدد في {date}",
-  "@subscriptionRenews": {
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "MMMMd"
-      }
-    }
-  },
-  "subscriptionEnded": "اشتراك شهري • انتهى في {date}",
-  "@subscriptionEnded": {
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "MMMMd"
-      }
-    }
-  },
+  "lifetimeAccess": "وصول دائم بعد الشراء",
   "lessonsWaiting": "{count, plural, =1{درس واحد في الانتظار} =2{درسان في الانتظار} few{{count} دروس في الانتظار} many{{count} درساً في الانتظار} other{{count} درس في الانتظار}}",
   "@lessonsWaiting": {
     "placeholders": {
@@ -241,10 +222,9 @@
   "allLessonsCompleted": "أكملت كل الدروس",
   "startFirstLesson": "ابدأ أول درس",
   "reviewCourse": "مراجعة الكورس",
-  "renewSubscription": "جدّد الاشتراك",
   "myCoursesFooter": "تقدر تتابع كورساتك في أي وقت ومن أي مكان.",
-  "noSubscriptionsTitle": "لا توجد اشتراكات بعد",
-  "noSubscriptionsMessage": "اشترك في كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.",
+  "noCoursesTitle": "لسه ماشتريتش أي كورس",
+  "noCoursesMessage": "اشترِ كورس وابدأ رحلتك، وسيظهر تقدّمك هنا.",
   "browseCourses": "تصفّح الكورسات",
   "editProfile": "تعديل",
   "memberSince": "حساب طالب • عضو منذ {date}",
@@ -285,10 +265,10 @@
   "helpContactTitle": "تواصل معنا",
   "helpContactHint": "اضغط على أي وسيلة لنسخها.",
   "copiedMessage": "تم النسخ",
-  "faq1Question": "كيف أشترك في كورس؟",
-  "faq1Answer": "افتح الكورس من تاب الكورسات، ثم اضغط «اشترك الآن» في صفحة التفاصيل.",
-  "faq2Question": "ماذا يحدث عند انتهاء الاشتراك؟",
-  "faq2Answer": "الاشتراك شهري. بعد انتهائه تقدر تجدّده من صفحة الكورس، وتقدّمك يفضل محفوظاً.",
+  "faq1Question": "كيف أشتري كورس؟",
+  "faq1Answer": "افتح الكورس من تاب الكورسات، ثم اضغط «اشترِ الكورس» في صفحة التفاصيل.",
+  "faq2Question": "هل يفضل الكورس متاحاً بعد الشراء؟",
+  "faq2Answer": "أيوه، بتدفع مرة واحدة بس لكل كورس، وبيفضل متاح لك دايماً من غير تجديد، وتقدّمك يفضل محفوظاً.",
   "faq3Question": "الفيديو لا يعمل، ماذا أفعل؟",
   "faq3Answer": "تأكد من اتصالك بالإنترنت ثم اضغط «إعادة المحاولة» في شاشة الفيديو.",
   "faq4Question": "كيف أغيّر لغة التطبيق؟",
