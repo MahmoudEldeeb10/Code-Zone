@@ -18,6 +18,8 @@
   "errorUnauthorized": "Your session has expired. Please log in again.",
   "errorUnknown": "An unexpected error occurred.",
   "errorInvalidCredentials": "Incorrect email or password.",
+  "errorEmailInUse": "This email is already registered. Try logging in.",
+  "errorTooManyRequests": "Too many attempts. Please try again in a moment.",
   "validationRequired": "This field is required",
   "validationNameShort": "Enter your full name",
   "validationEmail": "Enter a valid email address",

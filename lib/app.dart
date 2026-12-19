@@ -11,19 +11,19 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'core/utils/tab_refresh_notifier.dart';
 import 'features/auth/data/repositories/auth_repository.dart';
-import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'features/courses/data/repositories/course_repository.dart';
 import 'features/courses/data/repositories/mock_course_repository.dart';
 import 'features/courses/data/repositories/mock_enrollments.dart';
 import 'features/my_courses/data/repositories/mock_my_courses_repository.dart';
 import 'features/my_courses/data/repositories/my_courses_repository.dart';
-import 'features/profile/data/repositories/mock_profile_repository.dart';
 import 'features/profile/data/repositories/profile_repository.dart';
 import 'features/profile/presentation/cubit/settings_cubit.dart';
 import 'features/video_player/data/repositories/local_progress_repository.dart';
 import 'features/video_player/data/repositories/progress_repository.dart';
 import 'l10n/app_localizations.dart';
+import 'features/auth/data/repositories/firebase_auth_repository.dart';
+import 'features/profile/data/repositories/firebase_profile_repository.dart';
 
 /// Root of the app: provides the shared objects every screen can use.
 class CodeZoneApp extends StatelessWidget {
@@ -46,7 +46,7 @@ class CodeZoneApp extends StatelessWidget {
         // THE SWAP POINT: when the backend is ready, replace each mock with
         // the real repository here (one line each) and no screen changes.
         RepositoryProvider<AuthRepository>(
-          create: (_) => MockAuthRepository(storage),
+          create: (_) => FirebaseAuthRepository(),
         ),
         RepositoryProvider<CourseRepository>(
           create: (_) => MockCourseRepository(storage),
@@ -64,7 +64,7 @@ class CodeZoneApp extends StatelessWidget {
           },
         ),
         RepositoryProvider<ProfileRepository>(
-          create: (_) => MockProfileRepository(storage),
+          create: (_) => FirebaseProfileRepository(),
         ),
       ],
       child: MultiBlocProvider(

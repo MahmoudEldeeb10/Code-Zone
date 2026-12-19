@@ -65,6 +65,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
 
   @override
+  String get errorEmailInUse =>
+      'هذا البريد الإلكتروني مسجّل بالفعل. جرّب تسجيل الدخول.';
+
+  @override
+  String get errorTooManyRequests => 'محاولات كثيرة. حاول مرة أخرى بعد قليل.';
+
+  @override
   String get validationRequired => 'هذا الحقل مطلوب';
 
   @override

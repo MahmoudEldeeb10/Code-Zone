@@ -1,7 +1,15 @@
 import 'package:dio/dio.dart';
 
 /// The kinds of network problems the UI knows how to explain to the user.
-enum ExceptionType { noInternet, timeout, unauthorized, server, unknown }
+enum ExceptionType {
+  noInternet,
+  timeout,
+  unauthorized,
+  server,
+  emailInUse,
+  tooManyRequests,
+  unknown,
+}
 
 /// The only error type the rest of the app sees.
 /// Repositories throw it, cubits catch it and show a friendly message.

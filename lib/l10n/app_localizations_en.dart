@@ -65,6 +65,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorInvalidCredentials => 'Incorrect email or password.';
 
   @override
+  String get errorEmailInUse =>
+      'This email is already registered. Try logging in.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many attempts. Please try again in a moment.';
+
+  @override
   String get validationRequired => 'This field is required';
 
   @override

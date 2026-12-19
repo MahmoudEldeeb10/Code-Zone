@@ -18,6 +18,8 @@
   "errorUnauthorized": "انتهت الجلسة. سجّل الدخول من جديد.",
   "errorUnknown": "حدث خطأ غير متوقع.",
   "errorInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "errorEmailInUse": "هذا البريد الإلكتروني مسجّل بالفعل. جرّب تسجيل الدخول.",
+  "errorTooManyRequests": "محاولات كثيرة. حاول مرة أخرى بعد قليل.",
   "validationRequired": "هذا الحقل مطلوب",
   "validationNameShort": "اكتب اسمك الكامل",
   "validationEmail": "اكتب بريداً إلكترونياً صحيحاً",

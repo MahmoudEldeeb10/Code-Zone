@@ -206,6 +206,18 @@ abstract class AppLocalizations {
   /// **'البريد الإلكتروني أو كلمة المرور غير صحيحة.'**
   String get errorInvalidCredentials;
 
+  /// No description provided for @errorEmailInUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا البريد الإلكتروني مسجّل بالفعل. جرّب تسجيل الدخول.'**
+  String get errorEmailInUse;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة. حاول مرة أخرى بعد قليل.'**
+  String get errorTooManyRequests;
+
   /// No description provided for @validationRequired.
   ///
   /// In ar, this message translates to:
