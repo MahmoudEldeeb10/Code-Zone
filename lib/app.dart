@@ -11,19 +11,18 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'core/utils/tab_refresh_notifier.dart';
 import 'features/auth/data/repositories/auth_repository.dart';
+import 'features/auth/data/repositories/firebase_auth_repository.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'features/courses/data/repositories/course_repository.dart';
-import 'features/courses/data/repositories/mock_course_repository.dart';
-import 'features/courses/data/repositories/mock_enrollments.dart';
-import 'features/my_courses/data/repositories/mock_my_courses_repository.dart';
+import 'features/courses/data/repositories/firestore_course_repository.dart';
+import 'features/my_courses/data/repositories/firestore_my_courses_repository.dart';
 import 'features/my_courses/data/repositories/my_courses_repository.dart';
+import 'features/profile/data/repositories/firebase_profile_repository.dart';
 import 'features/profile/data/repositories/profile_repository.dart';
 import 'features/profile/presentation/cubit/settings_cubit.dart';
 import 'features/video_player/data/repositories/local_progress_repository.dart';
 import 'features/video_player/data/repositories/progress_repository.dart';
 import 'l10n/app_localizations.dart';
-import 'features/auth/data/repositories/firebase_auth_repository.dart';
-import 'features/profile/data/repositories/firebase_profile_repository.dart';
 
 /// Root of the app: provides the shared objects every screen can use.
 class CodeZoneApp extends StatelessWidget {
@@ -43,23 +42,21 @@ class CodeZoneApp extends StatelessWidget {
           create: (_) => TabRefreshNotifier(),
         ),
 
-        // THE SWAP POINT: when the backend is ready, replace each mock with
-        // the real repository here (one line each) and no screen changes.
+        // THE SWAP POINT: each line decides which repository the screens use.
+        // Progress is still saved on the device (it moves to Firestore later).
         RepositoryProvider<AuthRepository>(
           create: (_) => FirebaseAuthRepository(),
         ),
         RepositoryProvider<CourseRepository>(
-          create: (_) => MockCourseRepository(storage),
+          create: (_) => FirestoreCourseRepository(),
         ),
         RepositoryProvider<ProgressRepository>(
           create: (_) => LocalProgressRepository(storage),
         ),
         RepositoryProvider<MyCoursesRepository>(
           create: (context) {
-            return MockMyCoursesRepository(
-              courseRepository: context.read<CourseRepository>(),
+            return FirestoreMyCoursesRepository(
               progressRepository: context.read<ProgressRepository>(),
-              enrollments: MockEnrollments(storage),
             );
           },
         ),

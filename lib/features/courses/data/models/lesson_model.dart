@@ -34,6 +34,17 @@ class LessonModel extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'duration_minutes': durationMinutes,
+      'video_url': videoUrl,
+      'is_free': isFree,
+    };
+  }
+
   @override
   List<Object?> get props => [
     id,

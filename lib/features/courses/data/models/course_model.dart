@@ -58,6 +58,23 @@ class CourseModel extends Equatable {
     );
   }
 
+  /// Used to write the course to Firestore. The id is the document id.
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+      'description': description,
+      'category': category,
+      'instructor_name': instructorName,
+      'instructor_title': instructorTitle,
+      'price': price,
+      'lessons_count': lessonsCount,
+      'duration_minutes': durationMinutes,
+      'preview_text': previewText,
+      'preview_subtext': previewSubtext,
+      'thumbnail_url': thumbnailUrl,
+    };
+  }
+
   @override
   List<Object?> get props => [
     id,
