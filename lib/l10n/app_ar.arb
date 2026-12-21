@@ -1,5 +1,13 @@
 {
   "@@locale": "ar",
+  "adminPanelTitle": "لوحة المدرّس",
+  "adminNoAccessTitle": "هذه الصفحة للمدرّس فقط",
+  "adminNoAccessMessage": "سجّل الدخول بحساب المدرّس لفتح لوحة التحكم.",
+  "adminNoCoursesTitle": "لا توجد كورسات بعد",
+  "adminNoCoursesMessage": "الكورسات التي تضيفها ستظهر هنا.",
+  "adminPublished": "منشور",
+  "adminDraft": "مسودة",
+  "adminSaveFailed": "تعذّر الحفظ، حاول مرة أخرى.",
   "appName": "كود زون",
   "navCourses": "الكورسات",
   "navMyCourses": "كورساتي",

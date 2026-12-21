@@ -19,6 +19,7 @@ import '../../features/video_player/presentation/screens/lesson_screen.dart';
 import 'app_routes.dart';
 import 'auth_refresh_notifier.dart';
 import '../../features/shell/presentation/animated_branch_container.dart';
+import '../../features/admin/presentation/screens/admin_courses_screen.dart';
 
 /// Creates the app router. It needs the [AuthCubit] to know who is logged in.
 GoRouter createAppRouter(AuthCubit authCubit) {
@@ -175,6 +176,10 @@ GoRouter createAppRouter(AuthCubit authCubit) {
                   GoRoute(
                     path: AppRoutes.privacyPolicySegment,
                     builder: (context, state) => const PrivacyPolicyScreen(),
+                  ),
+                  GoRoute(
+                    path: AppRoutes.adminSegment,
+                    builder: (context, state) => const AdminCoursesScreen(),
                   ),
                 ],
               ),

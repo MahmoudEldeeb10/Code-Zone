@@ -28,6 +28,10 @@ class AppRoutes {
   static const String helpSupport = '$account/$helpSupportSegment';
   static const String privacyPolicy = '$account/$privacyPolicySegment';
 
+  static const String admin = '$account/$adminSegment';
+
+  static const String adminSegment = 'admin';
+
   /// The name of the id inside the course details path.
   static const String courseIdParam = 'courseId';
 

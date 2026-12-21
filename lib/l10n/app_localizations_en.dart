@@ -9,6 +9,31 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get adminPanelTitle => 'Teacher panel';
+
+  @override
+  String get adminNoAccessTitle => 'This page is for the teacher only';
+
+  @override
+  String get adminNoAccessMessage =>
+      'Log in with the teacher account to open the panel.';
+
+  @override
+  String get adminNoCoursesTitle => 'No courses yet';
+
+  @override
+  String get adminNoCoursesMessage => 'The courses you add will appear here.';
+
+  @override
+  String get adminPublished => 'Published';
+
+  @override
+  String get adminDraft => 'Draft';
+
+  @override
+  String get adminSaveFailed => 'Couldn\'t save. Please try again.';
+
+  @override
   String get appName => 'Code Zone';
 
   @override

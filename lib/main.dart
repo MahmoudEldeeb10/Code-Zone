@@ -6,8 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/storage/local_storage.dart';
 import 'firebase_options.dart';
-
-Future<void> main() async {
+ Future<void> main() async {
   // Needed because we use plugins before runApp.
   WidgetsFlutterBinding.ensureInitialized();
 

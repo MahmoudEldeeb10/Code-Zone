@@ -10,6 +10,9 @@ import 'core/storage/local_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'core/utils/tab_refresh_notifier.dart';
+import 'features/admin/data/repositories/admin_repository.dart';
+import 'features/admin/data/repositories/firestore_admin_repository.dart';
+import 'features/admin/presentation/cubit/admin_access_cubit.dart';
 import 'features/auth/data/repositories/auth_repository.dart';
 import 'features/auth/data/repositories/firebase_auth_repository.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
@@ -20,10 +23,10 @@ import 'features/my_courses/data/repositories/my_courses_repository.dart';
 import 'features/profile/data/repositories/firebase_profile_repository.dart';
 import 'features/profile/data/repositories/profile_repository.dart';
 import 'features/profile/presentation/cubit/settings_cubit.dart';
+import 'features/video_player/data/repositories/firestore_progress_repository.dart';
 import 'features/video_player/data/repositories/local_progress_repository.dart';
 import 'features/video_player/data/repositories/progress_repository.dart';
 import 'l10n/app_localizations.dart';
-import 'features/video_player/data/repositories/firestore_progress_repository.dart';
 
 /// Root of the app: provides the shared objects every screen can use.
 class CodeZoneApp extends StatelessWidget {
@@ -44,7 +47,8 @@ class CodeZoneApp extends StatelessWidget {
         ),
 
         // THE SWAP POINT: each line decides which repository the screens use.
-        // Progress is still saved on the device (it moves to Firestore later).
+        // Finished lessons are in Firestore; the video position stays on the
+        // device (see FirestoreProgressRepository).
         RepositoryProvider<AuthRepository>(
           create: (_) => FirebaseAuthRepository(),
         ),
@@ -66,6 +70,9 @@ class CodeZoneApp extends StatelessWidget {
         RepositoryProvider<ProfileRepository>(
           create: (_) => FirebaseProfileRepository(),
         ),
+        RepositoryProvider<AdminRepository>(
+          create: (_) => FirestoreAdminRepository(),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -78,6 +85,17 @@ class CodeZoneApp extends StatelessWidget {
             lazy: false,
             create: (context) {
               return AuthCubit(context.read<AuthRepository>())..checkSession();
+            },
+          ),
+          // Knows if the logged-in account is a teacher. It must come AFTER
+          // the AuthCubit, because it listens to it.
+          BlocProvider(
+            lazy: false,
+            create: (context) {
+              return AdminAccessCubit(
+                repository: context.read<AdminRepository>(),
+                authCubit: context.read<AuthCubit>(),
+              );
             },
           ),
         ],

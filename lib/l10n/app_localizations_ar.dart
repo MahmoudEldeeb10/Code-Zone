@@ -9,6 +9,31 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get adminPanelTitle => 'لوحة المدرّس';
+
+  @override
+  String get adminNoAccessTitle => 'هذه الصفحة للمدرّس فقط';
+
+  @override
+  String get adminNoAccessMessage =>
+      'سجّل الدخول بحساب المدرّس لفتح لوحة التحكم.';
+
+  @override
+  String get adminNoCoursesTitle => 'لا توجد كورسات بعد';
+
+  @override
+  String get adminNoCoursesMessage => 'الكورسات التي تضيفها ستظهر هنا.';
+
+  @override
+  String get adminPublished => 'منشور';
+
+  @override
+  String get adminDraft => 'مسودة';
+
+  @override
+  String get adminSaveFailed => 'تعذّر الحفظ، حاول مرة أخرى.';
+
+  @override
   String get appName => 'كود زون';
 
   @override

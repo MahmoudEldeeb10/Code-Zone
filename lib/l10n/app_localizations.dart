@@ -98,6 +98,54 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @adminPanelTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المدرّس'**
+  String get adminPanelTitle;
+
+  /// No description provided for @adminNoAccessTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة للمدرّس فقط'**
+  String get adminNoAccessTitle;
+
+  /// No description provided for @adminNoAccessMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول بحساب المدرّس لفتح لوحة التحكم.'**
+  String get adminNoAccessMessage;
+
+  /// No description provided for @adminNoCoursesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد كورسات بعد'**
+  String get adminNoCoursesTitle;
+
+  /// No description provided for @adminNoCoursesMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكورسات التي تضيفها ستظهر هنا.'**
+  String get adminNoCoursesMessage;
+
+  /// No description provided for @adminPublished.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get adminPublished;
+
+  /// No description provided for @adminDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get adminDraft;
+
+  /// No description provided for @adminSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الحفظ، حاول مرة أخرى.'**
+  String get adminSaveFailed;
+
   /// No description provided for @appName.
   ///
   /// In ar, this message translates to:
