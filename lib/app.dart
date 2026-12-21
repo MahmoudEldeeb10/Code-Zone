@@ -23,6 +23,7 @@ import 'features/profile/presentation/cubit/settings_cubit.dart';
 import 'features/video_player/data/repositories/local_progress_repository.dart';
 import 'features/video_player/data/repositories/progress_repository.dart';
 import 'l10n/app_localizations.dart';
+import 'features/video_player/data/repositories/firestore_progress_repository.dart';
 
 /// Root of the app: provides the shared objects every screen can use.
 class CodeZoneApp extends StatelessWidget {
@@ -51,7 +52,9 @@ class CodeZoneApp extends StatelessWidget {
           create: (_) => FirestoreCourseRepository(),
         ),
         RepositoryProvider<ProgressRepository>(
-          create: (_) => LocalProgressRepository(storage),
+          create: (_) => FirestoreProgressRepository(
+            localRepository: LocalProgressRepository(storage),
+          ),
         ),
         RepositoryProvider<MyCoursesRepository>(
           create: (context) {

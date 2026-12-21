@@ -116,8 +116,13 @@ class LessonCubit extends Cubit<LessonState> {
   /// Called by the player when the student watched most of the lesson.
   Future<void> markCompleted(String lessonId) async {
     if (state.completedLessonIds.contains(lessonId)) return;
-
-    await _progressRepository.markCompleted(lessonId);
+    try {
+      await _progressRepository.markCompleted(lessonId);
+    } on AppException {
+      // Saving failed (for example no internet). The student keeps watching,
+      // and the lesson can be marked again later.
+      return;
+    }
     if (isClosed) return;
 
     emit(
